@@ -1,0 +1,138 @@
+# postep.md — system nauki algorytmów
+
+> **Instrukcja dla AI:** Ten plik jest jedynym źródłem prawdy o moim postępie.
+> Na początku każdej sesji przeczytaj go w całości, wykonaj ALGORYTM WYBORU ZADANIA
+> (sekcja 3) i przydziel mi **jedno** zadanie. Nie podawaj rozwiązania, podejścia
+> ani struktury danych, dopóki o to nie poproszę. Na końcu sesji zwróć
+> zaktualizowaną wersję całego pliku.
+
+---
+
+## 1. Profil
+
+| Pole | Wartość |
+|---|---|
+| Cel | Google / Dropbox / Uber — SWE, backend (Python) |
+| Poziom startowy | podstawy programowania tak, algorytmy od zera |
+| Czas | 5–10 h/tydzień |
+| Horyzont | 6+ miesięcy |
+| Język rozwiązań | Python |
+| Język rozmowy technicznej | angielski (mock interviews po angielsku) |
+| Data startu | 2026-09-11 |
+
+---
+
+## 2. Zasady sesji (pętla)
+
+Jedna sesja = ok. 90 minut.
+
+1. **Wybór** — AI wybiera zadanie wg sekcji 3. Podaje tylko: nazwę, link, poziom. Nic więcej.
+2. **Samotna walka** — timer 30 min (easy: 20 min). Bez AI, bez Google, bez czytania hintów na LeetCode.
+3. **Hint ladder** — jeśli utknąłem, proszę o podpowiedź po kolei:
+   - *poziom 1* — jakie pytanie powinienem sobie zadać
+   - *poziom 2* — jaka struktura danych / jaka klasa podejścia
+   - *poziom 3* — zarys algorytmu słowami, bez kodu
+   - *poziom 4* — pełne rozwiązanie (liczy się jako porażka, zadanie wraca do powtórek)
+4. **Kod** — piszę i odpalam na LeetCode. AI nie ocenia poprawności zamiast judge'a.
+5. **Review** — wklejam kod. AI sprawdza: złożoność czasowa i pamięciowa, edge case'y, czytelność (czy przeszłoby w Google), czy istnieje istotnie lepsze podejście.
+6. **Recall** — jeśli był poziom 4: zamykam wszystko i piszę rozwiązanie od zera z pamięci.
+7. **Zapis** — uzupełniam sekcje 5, 6 i 7.
+
+**Zasada twarda:** dzień, w którym przeczytałem rozwiązanie i nie napisałem go sam od zera, nie liczy się jako nauka.
+
+---
+
+## 3. ALGORYTM WYBORU ZADANIA (dla AI)
+
+Wykonaj po kolei, zatrzymaj się na pierwszym trafieniu:
+
+1. **Zaległa powtórka?** Sprawdź sekcję 6. Jeśli jakieś zadanie ma `Następna powtórka` ≤ dzisiaj → przydziel je. Jeśli zaległych jest kilka, weź najstarsze. **Maks. 2 powtórki na sesję**, reszta czeka.
+2. **Słaby punkt?** Jeśli w sekcji 7 ten sam błąd pojawił się ≥ 3 razy → przydziel zadanie celowane w ten błąd, niezależnie od bieżącego wzorca.
+3. **Bieżący wzorzec niedomknięty?** Znajdź w sekcji 5 pierwszy wzorzec ze statusem `w trakcie`. Jeśli ma < 5 rozwiązanych zadań → przydziel kolejne z tego wzorca, stopniowo trudniejsze.
+4. **Domknięcie wzorca.** Jeśli wzorzec ma ≥ 5 rozwiązanych i ≥ 4 z nich bez hinta poziomu 3–4 → oznacz `opanowany`, ustaw następny wzorzec na `w trakcie` i przydziel jego zadanie pokazowe (easy).
+5. **Nic nie pasuje** → zadanie mixed z losowego `opanowanego` wzorca, ale bez podawania mi, z którego.
+
+**Dodatkowe reguły:**
+- Nigdy nie mów mi, jakiego wzorca dotyczy nowe zadanie (poza zadaniem pokazowym otwierającym wzorzec). Rozpoznanie wzorca to połowa rozmowy rekrutacyjnej.
+- Co 4. sesja → zamiast normalnego zadania: **mock interview** (sekcja 4).
+- Jeśli ostatnie 3 zadania skończyły się hintem poziomu 4 → cofnij poziom trudności i daj coś z już opanowanego wzorca. Frustracja > brak postępu.
+
+---
+
+## 4. Mock interview (co 4. sesja)
+
+Prompt do wklejenia:
+
+> Jesteś interviewerem w Google. Daj mi jedno zadanie medium — nie mów, jakiego jest typu.
+> Ja myślę na głos po angielsku. Nie podpowiadaj, dopóki nie utknę na 5 minut.
+> Wymagaj, żebym opisał podejście i złożoność ZANIM napiszę kod.
+> Na koniec oceń mnie osobno: problem solving / coding / communication — skala 1–4, z uzasadnieniem.
+
+Wynik zapisuję w sekcji 8.
+
+---
+
+## 5. Wzorce — mapa postępu
+
+Statusy: `nieruszony` / `w trakcie` / `opanowany`
+
+| # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
+|---|---|---|---|---|
+| 1 | Tablice + two pointers | w trakcie | 0 | 0 |
+| 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
+| 3 | Sliding window | nieruszony | 0 | 0 |
+| 4 | Stack | nieruszony | 0 | 0 |
+| 5 | Binary search | nieruszony | 0 | 0 |
+| 6 | Linked list | nieruszony | 0 | 0 |
+| 7 | Drzewa binarne — DFS | nieruszony | 0 | 0 |
+| 8 | Drzewa binarne — BFS | nieruszony | 0 | 0 |
+| 9 | Grafy — BFS/DFS | nieruszony | 0 | 0 |
+| 10 | Backtracking | nieruszony | 0 | 0 |
+| 11 | Heap / top-K | nieruszony | 0 | 0 |
+| 12 | Intervals | nieruszony | 0 | 0 |
+| 13 | Prefix sum | nieruszony | 0 | 0 |
+| 14 | Topological sort | nieruszony | 0 | 0 |
+| 15 | Trie | nieruszony | 0 | 0 |
+| 16 | DP 1D | nieruszony | 0 | 0 |
+| 17 | DP 2D | nieruszony | 0 | 0 |
+
+---
+
+## 6. Log zadań i powtórek
+
+Interwały powtórek: **+1 dzień → +7 dni → +30 dni**. Po trzeciej udanej powtórce zadanie wypada z rotacji.
+Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
+
+| Data | Zadanie | Wzorzec | Max hint | Czas | Wynik | Powtórka nr | Następna powtórka |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+*Przykład wypełnienia:*
+`2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
+
+---
+
+## 7. Słabe punkty (backlog błędów)
+
+Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „mylę warunek przy while left < right".
+
+| Błąd | Ile razy | Ostatnio |
+|---|---|---|
+| | | |
+
+---
+
+## 8. Mock interviews
+
+| Data | Zadanie | Problem solving | Coding | Communication | Główny feedback |
+|---|---|---|---|---|---|
+| | | | | | |
+
+---
+
+## 9. Notatki — wzorce własnymi słowami
+
+Po domknięciu każdego wzorca piszę tu 3–5 zdań **z pamięci**: kiedy go rozpoznać, jaki jest szkielet kodu, jaka złożoność. Bez zaglądania nigdzie.
+
+### 1. Tablice + two pointers
+*(do uzupełnienia)*
