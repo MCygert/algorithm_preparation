@@ -11,7 +11,7 @@
 ## 1. Profil
 
 | Pole | Wartość |
-|---|---|
+| --- | --- |
 | Cel | Google / Dropbox / Uber — SWE, backend (Python) |
 | Poziom startowy | podstawy programowania tak, algorytmy od zera |
 | Czas | 5–10 h/tydzień |
@@ -26,7 +26,7 @@
 
 Jedna sesja = ok. 90 minut.
 
-1. **Wybór** — AI wybiera zadanie wg sekcji 3. Podaje tylko: nazwę, link, poziom. Nic więcej.
+1. **Wybór** — AI wybiera zadanie wg sekcji 3. Podaje tylko: nazwę, link, poziom, **szkielet kodu wg sekcji 3b**. Nic więcej.
 2. **Samotna walka** — timer 30 min (easy: 20 min). Bez AI, bez Google, bez czytania hintów na LeetCode.
 3. **Hint ladder** — jeśli utknąłem, proszę o podpowiedź po kolei:
    - *poziom 1* — jakie pytanie powinienem sobie zadać
@@ -53,9 +53,77 @@ Wykonaj po kolei, zatrzymaj się na pierwszym trafieniu:
 5. **Nic nie pasuje** → zadanie mixed z losowego `opanowanego` wzorca, ale bez podawania mi, z którego.
 
 **Dodatkowe reguły:**
+
 - Nigdy nie mów mi, jakiego wzorca dotyczy nowe zadanie (poza zadaniem pokazowym otwierającym wzorzec). Rozpoznanie wzorca to połowa rozmowy rekrutacyjnej.
 - Co 4. sesja → zamiast normalnego zadania: **mock interview** (sekcja 4).
 - Jeśli ostatnie 3 zadania skończyły się hintem poziomu 4 → cofnij poziom trudności i daj coś z już opanowanego wzorca. Frustracja > brak postępu.
+
+---
+
+## 3b. SZKIELET KODU (dla AI)
+
+Razem z zadaniem zwróć jeden plik `.py` gotowy do odpalenia lokalnie przez `python zadanie.py`.
+
+**Twarde zasady — złamanie którejkolwiek psuje sens ćwiczenia:**
+
+- Sygnatura funkcji dokładnie taka jak na LeetCode, ciało = `pass` i komentarz `# TODO`. Zero kodu naprowadzającego, zero zaczętych zmiennych, zero importów, których rozwiązanie nie wymaga (`heapq`, `Counter`, `deque` w imporcie to gotowa podpowiedź — nie dawaj).
+- **Testy widoczne = tylko przykłady z treści zadania + 2–3 mechaniczne przypadki brzegowe** (pusty input, jeden element, wszystkie elementy równe). Nic, co ujawnia trik.
+- Nazwy testów neutralne: `test_1`, `test_2`. Nigdy `test_handles_overlapping_intervals`.
+- Bez zewnętrznych zależności — czysty Python, gołe `assert`, własna pętla po przypadkach. Nie pytest.
+- Runner ma przejść **wszystkie** przypadki i wypisać podsumowanie, a nie wywalić się na pierwszym błędzie.
+- Dopisz `# --- HIDDEN ---` na końcu jako pusty placeholder.
+
+**Testy ukryte** — przygotuj je, ale **pokaż dopiero gdy napiszę „skończone"**. To 4–6 przypadków celujących w to, co faktycznie wywala naiwne rozwiązania, plus jeden test wydajnościowy na dużym losowym wejściu (odpowiednik TLE na LeetCode). Wcześniej ich nie ujawniaj nawet w skrócie.
+
+**Format:**
+
+```python
+"""
+LC 121 — Best Time to Buy and Sell Stock  [Easy]
+https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+"""
+from typing import List
+
+
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        # TODO
+        pass
+
+
+CASES = [
+    # (args, expected)
+    (([7, 1, 5, 3, 6, 4],), 5),
+    (([7, 6, 4, 3, 1],), 0),
+    (([],), 0),
+    (([5],), 0),
+]
+
+
+def run():
+    s, failed = Solution(), 0
+    for i, (args, expected) in enumerate(CASES, 1):
+        try:
+            got = s.maxProfit(*args)
+        except Exception as e:
+            print(f"test_{i}: ERROR  {type(e).__name__}: {e}")
+            failed += 1
+            continue
+        if got == expected:
+            print(f"test_{i}: OK")
+        else:
+            print(f"test_{i}: FAIL  got={got!r}  expected={expected!r}  args={args!r}")
+            failed += 1
+    print(f"\n{len(CASES) - failed}/{len(CASES)} passed")
+
+
+if __name__ == "__main__":
+    run()
+
+# --- HIDDEN ---
+```
+
+Dla zadań, gdzie kolejność wyniku nie ma znaczenia lub odpowiedzi jest wiele, zamiast `==` daj w komentarzu jasno, jak porównywać — i nie ukrywaj tego, bo to część specyfikacji, nie podpowiedź.
 
 ---
 
@@ -77,8 +145,8 @@ Wynik zapisuję w sekcji 8.
 Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
-|---|---|---|---|---|
-| 1 | Tablice + two pointers | w trakcie | 0 | 0 |
+| --- | --- | --- | --- | --- |
+| 1 | Tablice + two pointers | w trakcie | 1 | 1 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -104,8 +172,9 @@ Interwały powtórek: **+1 dzień → +7 dni → +30 dni**. Po trzeciej udanej p
 Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 
 | Data | Zadanie | Wzorzec | Max hint | Czas | Wynik | Powtórka nr | Następna powtórka |
-|---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-09-18 | LC 125 Valid Palindrome | tablice + two pointers | brak | 10 min | OK (slicing, O(n) pamięci) | 0 | 2026-09-19 |
+| 2026-09-18 | LC 125 Valid Palindrome — wersja O(1) pamięci | tablice + two pointers | 2 | — | OK | 0 | 2026-09-19 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -117,8 +186,10 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „mylę warunek przy while left < right".
 
 | Błąd | Ile razy | Ostatnio |
-|---|---|---|
-| | | |
+| --- | --- | --- |
+| Rozwiązuję zadanie two-pointers bez użycia two pointers (dodatkowa pamięć O(n) tam, gdzie wystarczy O(1)) | 1 | 2026-09-18 |
+| Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się | 1 | 2026-09-18 |
+| Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji | 1 | 2026-09-18 |
 
 ---
 
@@ -135,4 +206,5 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 Po domknięciu każdego wzorca piszę tu 3–5 zdań **z pamięci**: kiedy go rozpoznać, jaki jest szkielet kodu, jaka złożoność. Bez zaglądania nigdzie.
 
 ### 1. Tablice + two pointers
+
 *(do uzupełnienia)*
