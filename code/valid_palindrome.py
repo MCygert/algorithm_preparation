@@ -1,19 +1,19 @@
+import string
 """
 LC 125 — Valid Palindrome  [Easy]
 https://leetcode.com/problems/valid-palindrome/
 """
-import string
 
 
 class Solution:
     def isPalindrome(self, s: str) -> bool:
         left = 0
-        right = len(s) -1
+        right = len(s) - 1
         while left < right:
             if not s[left].isalnum():
                 left += 1
                 continue
-            if not s[right].isalnum():
+            elif not s[right].isalnum():
                 right -= 1
                 continue
             if s[left].lower() != s[right].lower():

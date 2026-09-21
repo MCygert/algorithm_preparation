@@ -175,6 +175,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-09-18 | LC 125 Valid Palindrome | tablice + two pointers | brak | 10 min | OK (slicing, O(n) pamięci) | 0 | 2026-09-19 |
 | 2026-09-18 | LC 125 Valid Palindrome — wersja O(1) pamięci | tablice + two pointers | 2 | — | OK | 0 | 2026-09-19 |
+| 2026-09-21 | LC 125 Valid Palindrome — powtórka (O(1) pamięci) | tablice + two pointers | brak | 20 min | OK | 1 | 2026-09-28 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
