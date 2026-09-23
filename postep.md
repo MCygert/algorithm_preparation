@@ -177,6 +177,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-09-18 | LC 125 Valid Palindrome — wersja O(1) pamięci | tablice + two pointers | 2 | — | OK | 0 | 2026-09-19 |
 | 2026-09-21 | LC 125 Valid Palindrome — powtórka (O(1) pamięci) | tablice + two pointers | brak | 20 min | OK | 1 | 2026-09-28 |
 | 2026-09-22 | LC 11 Container With Most Water | tablice + two pointers | 3 | 50 min | OK (Accepted, 47ms/92%, 29.45MB/88.54%) | 0 | 2026-09-23 |
+| 2026-09-23 | LC 11 Container With Most Water — powtórka | tablice + two pointers | brak | — | OK (po własnej poprawce błędu priorytetu operatorów) | 1 | 2026-09-30 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -193,6 +194,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się | 1 | 2026-09-18 |
 | Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji | 1 | 2026-09-18 |
 | W zadaniach typu „pole między dwoma punktami" liczy iloczyn samych wartości zamiast min(wartość) * odległość (szerokość) między indeksami | 1 | 2026-09-22 |
+| Priorytet operatorów: pisze `a * b - c` zamiast `a * (b - c)` przy łączeniu mnożenia z odejmowaniem — brakujący nawias, wyłapane przez test widoczny | 1 | 2026-09-23 |
 
 ---
 
