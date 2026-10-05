@@ -9,19 +9,18 @@ class Solution:
     def maxArea(self, height: List[int]) -> int:
         if len(height) < 2:
             return 0
-        left = 0 
+        left = 0
         right = len(height) - 1
-        area = 0 
-        while left < right:
-            temp_area = min(height[left], height[right]) * (right - left)
-            if temp_area > area:
-                area = temp_area
-            if height[right] > height[left]:
-                left += 1
-            else:
+        diff = 0
+        while right > left:
+            temp_diff = min(height[left], height[right]) * (right - left)
+            if temp_diff > diff:
+                diff = temp_diff
+            if height[left] > height[right]:
                 right -= 1
-        return area
-
+            else:
+                left += 1
+        return diff
 
 
 
