@@ -146,7 +146,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 2 | 1 |
+| 1 | Tablice + two pointers | w trakcie | 3 | 1 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -180,6 +180,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-09-23 | LC 11 Container With Most Water — powtórka | tablice + two pointers | brak | — | OK (po własnej poprawce błędu priorytetu operatorów) | 1 | 2026-09-30 |
 | 2026-10-05 | LC 125 Valid Palindrome — powtórka (O(1) pamięci) | tablice + two pointers | brak | — | OK | 2 | 2026-11-04 |
 | 2026-10-05 | LC 11 Container With Most Water — powtórka | tablice + two pointers | brak | — | OK | 2 | 2026-11-04 |
+| 2026-10-06 | LC 15 3Sum | tablice + two pointers | 3 | ~40 min (70 z przerwami) | OK (Accepted, 655ms/39.03%, 22.18MB/83.13%) | 0 | 2026-10-07 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -193,11 +194,15 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Błąd | Ile razy | Ostatnio |
 | --- | --- | --- |
 | Rozwiązuję zadanie two-pointers bez użycia two pointers (dodatkowa pamięć O(n) tam, gdzie wystarczy O(1)) | 1 | 2026-09-18 |
-| Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się | 1 | 2026-09-18 |
+| Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się | 2 | 2026-10-06 |
 | Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji | 1 | 2026-09-18 |
 | W zadaniach typu „pole między dwoma punktami" liczy iloczyn samych wartości zamiast min(wartość) * odległość (szerokość) między indeksami | 1 | 2026-09-22 |
 | Priorytet operatorów: pisze `a * b - c` zamiast `a * (b - c)` przy łączeniu mnożenia z odejmowaniem — brakujący nawias, wyłapane przez test widoczny | 1 | 2026-09-23 |
-| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni) — mylące na code review, wraca mimo wcześniejszego feedbacku | 2 | 2026-10-05 |
+| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin) — mylące na code review, wraca mimo wcześniejszego feedbacku | 3 | 2026-10-06 |
+| Po trafieniu nie przesuwa wskaźników (albo liczy nowy indeks i nie przypisuje go z powrotem do `left`/`right`) → pętla nieskończona | 2 | 2026-10-06 |
+| Zakłada złą kolejność po `sort()` (myśli malejąco, Python sortuje rosnąco) → odwrócone ruchy wskaźników | 1 | 2026-10-06 |
+| Pomijanie duplikatów stałym skokiem (`+= 2`) zamiast pętli `while` po równych wartościach | 1 | 2026-10-06 |
+| Ujemny indeks w Pythonie: `nums[i - 1]` przy `i = 0` czyta ostatni element zamiast „nic” | 1 | 2026-10-06 |
 
 ---
 
