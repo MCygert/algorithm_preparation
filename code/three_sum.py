@@ -7,36 +7,36 @@ from typing import List
 
 class Solution:
     def threeSum(self, nums: List[int]) -> List[List[int]]:
+        if len(nums) < 2:
+            return []
         nums.sort()
-        result = []
+        results = []
         for i in range(len(nums) - 2):
-            if i > 0 and nums[i] == nums[i - 1]:
+            if i > 0 and nums[i] == nums[i-1]:
                 continue
             left = i + 1
             right = len(nums) - 1
             while left < right:
-                tmp_sum = nums[i] + nums[left] + nums[right]
-                if tmp_sum == 0:
-                    result.append([nums[i], nums[left], nums[right]])
-                    new_left_index = left
-                    new_right_index = right 
-                    while nums[left] == nums[new_left_index] and new_left_index < right:
-                        new_left_index += 1
-                    left = new_left_index
-                    while nums[right] == nums[new_right_index] and new_right_index > left:
-                        new_right_index -=1
-                    right = new_right_index 
-                elif tmp_sum < 0:
+                three_sum = nums[left] + nums[right] + nums[i]
+                if three_sum == 0:
+                    results.append([nums[i], nums[left], nums[right]])
                     left += 1
-                else:
                     right -= 1
-        return result
+                    while left < right and nums[left] == nums[left - 1]:
+                        left += 1
+                    while left < right and nums[right] == nums[right + 1]:
+                        right -= 1
+                elif three_sum < 0:
+                    left += 1
+                else: 
+                    right -= 1
+        return results
 
- # [2, 1, 0, -1, -1, -4]           
 
- # i = 2
 
-# tmp = -3
+
+
+
 
 CASES = [
     # (args, expected)
