@@ -182,6 +182,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-05 | LC 11 Container With Most Water — powtórka | tablice + two pointers | brak | — | OK | 2 | 2026-11-04 |
 | 2026-10-06 | LC 15 3Sum | tablice + two pointers | 3 | ~40 min (70 z przerwami) | OK (Accepted, 655ms/39.03%, 22.18MB/83.13%) | 0 | 2026-10-07 |
 | 2026-10-07 | LC 15 3Sum — powtórka | tablice + two pointers | 3 | 35 min | NIEUDANA — działa (5/5, 6/6 ukryte, perf 0.31s), ale potrzebny hint 3 (pętla nieskończona przez `not` w warunku) | 1 | 2026-10-08 |
+| 2026-10-08 | LC 15 3Sum — powtórka | tablice + two pointers | brak | 15–20 min | OK (po własnej poprawce `left = i` → `i + 1` po teście ukrytym; 6/6 ukryte, perf 0.31s) | 1 | 2026-10-15 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -208,6 +209,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Literówka w porównaniu: element porównany sam ze sobą (`nums[t] == nums[t]`) — warunek zawsze prawdziwy | 1 | 2026-10-07 |
 | `while left <= right` tam, gdzie wskaźniki muszą wskazywać różne elementy — ten sam element użyty dwa razy | 1 | 2026-10-07 |
 | `continue` na końcu ciała pętli zamiast na początku — pominięcie niczego nie pomija | 1 | 2026-10-07 |
+| Wewnętrzny wskaźnik startuje od `i` zamiast `i + 1` — ten sam element użyty dwa razy w trójce | 2 | 2026-10-08 |
 
 ---
 
