@@ -48,7 +48,7 @@ Wykonaj po kolei, zatrzymaj się na pierwszym trafieniu:
 
 1. **Zaległa powtórka?** Sprawdź sekcję 6. Jeśli jakieś zadanie ma `Następna powtórka` ≤ dzisiaj → przydziel je. Jeśli zaległych jest kilka, weź najstarsze. **Maks. 2 powtórki na sesję**, reszta czeka.
 2. **Słaby punkt?** Jeśli w sekcji 7 ten sam błąd pojawił się ≥ 3 razy → przydziel zadanie celowane w ten błąd, niezależnie od bieżącego wzorca.
-3. **Bieżący wzorzec niedomknięty?** Znajdź w sekcji 5 pierwszy wzorzec ze statusem `w trakcie`. Jeśli ma < 5 rozwiązanych zadań → przydziel kolejne z tego wzorca, stopniowo trudniejsze.
+3. **Bieżący wzorzec niedomknięty?** Znajdź w sekcji 5 pierwszy wzorzec ze statusem `w trakcie`. Jeśli ma < 5 rozwiązanych zadań **lub < 4 bez hinta poziomu 3–4** → przydziel kolejne z tego wzorca, stopniowo trudniejsze.
 4. **Domknięcie wzorca.** Jeśli wzorzec ma ≥ 5 rozwiązanych i ≥ 4 z nich bez hinta poziomu 3–4 → oznacz `opanowany`, ustaw następny wzorzec na `w trakcie` i przydziel jego zadanie pokazowe (easy).
 5. **Nic nie pasuje** → zadanie mixed z losowego `opanowanego` wzorca, ale bez podawania mi, z którego.
 
@@ -146,7 +146,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 4 | 1 |
+| 1 | Tablice + two pointers | w trakcie | 5 | 1 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -185,6 +185,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-08 | LC 15 3Sum — powtórka | tablice + two pointers | brak | 15–20 min | OK (po własnej poprawce `left = i` → `i + 1` po teście ukrytym; 6/6 ukryte, perf 0.31s) | 1 | 2026-10-15 |
 | 2026-10-08 | LC 75 Sort Colors (celowane: nazewnictwo) | tablice + two pointers | 3 | 30 min | OK (5/5, 7/7 ukryte, perf n=10^6: 0.07s); nazewnictwo NIEZALICZONE — kolory w nazwach zamienione, `iterator` | 0 | 2026-10-09 |
 | 2026-10-11 | LC 75 Sort Colors — powtórka | tablice + two pointers | 1 | 20 min | OK (5/5, 7/7 ukryte, perf n=10^6: 0.04s); warunek `< x + 1` zamiast `<=`, `iterator` dalej w nazwie | 1 | 2026-10-18 |
+| 2026-10-11 | LC 80 Remove Duplicates from Sorted Array II (celowane: nazewnictwo) | tablice + two pointers | 3 | 40 min | OK (4/4, 7/7 ukryte, perf n=3·10^5: 0.013s); nazewnictwo OK (`write_position`, `i`); start od przesuwania elementów w lewo, warunek z `nums[left - 1]` (dopuszcza 1 kopię zamiast 2) | 0 | 2026-10-12 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -212,7 +213,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | `while left <= right` tam, gdzie wskaźniki muszą wskazywać różne elementy — ten sam element użyty dwa razy | 1 | 2026-10-07 |
 | `continue` na końcu ciała pętli zamiast na początku — pominięcie niczego nie pomija | 1 | 2026-10-07 |
 | Wewnętrzny wskaźnik startuje od `i` zamiast `i + 1` — ten sam element użyty dwa razy w trójce | 2 | 2026-10-08 |
-| Usuwanie/wstawianie w środku listy (`pop(i)`, `insert(0, x)`) w pętli — każda operacja O(n), całość O(n²); zamiast tego swap O(1) | 1 | 2026-10-08 |
+| Usuwanie/wstawianie w środku listy (`pop(i)`, `insert(0, x)`, „przesuń wszystko w lewo”) w pętli — każda operacja O(n), całość O(n²); zamiast tego swap/nadpisanie O(1) | 2 | 2026-10-11 |
 | Wskaźnik przesuwany zawsze (albo nigdy), bez rozróżnienia, czy element pod nim jest już obejrzany (po swapie z lewej vs. z prawej) | 1 | 2026-10-08 |
 
 ---
