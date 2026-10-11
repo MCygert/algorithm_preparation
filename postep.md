@@ -184,6 +184,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-07 | LC 15 3Sum — powtórka | tablice + two pointers | 3 | 35 min | NIEUDANA — działa (5/5, 6/6 ukryte, perf 0.31s), ale potrzebny hint 3 (pętla nieskończona przez `not` w warunku) | 1 | 2026-10-08 |
 | 2026-10-08 | LC 15 3Sum — powtórka | tablice + two pointers | brak | 15–20 min | OK (po własnej poprawce `left = i` → `i + 1` po teście ukrytym; 6/6 ukryte, perf 0.31s) | 1 | 2026-10-15 |
 | 2026-10-08 | LC 75 Sort Colors (celowane: nazewnictwo) | tablice + two pointers | 3 | 30 min | OK (5/5, 7/7 ukryte, perf n=10^6: 0.07s); nazewnictwo NIEZALICZONE — kolory w nazwach zamienione, `iterator` | 0 | 2026-10-09 |
+| 2026-10-11 | LC 75 Sort Colors — powtórka | tablice + two pointers | 1 | 20 min | OK (5/5, 7/7 ukryte, perf n=10^6: 0.04s); warunek `< x + 1` zamiast `<=`, `iterator` dalej w nazwie | 1 | 2026-10-18 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -198,10 +199,10 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | --- | --- | --- |
 | Rozwiązuję zadanie two-pointers bez użycia two pointers (dodatkowa pamięć O(n) tam, gdzie wystarczy O(1)) | 1 | 2026-09-18 |
 | Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się | 2 | 2026-10-06 |
-| Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji | 1 | 2026-09-18 |
+| Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji (Sort Colors: `zero_end_index` wyłączny, `two_start_index` = ostatni nieobejrzany → `<` zamiast `<=`, element pominięty) | 2 | 2026-10-11 |
 | W zadaniach typu „pole między dwoma punktami" liczy iloczyn samych wartości zamiast min(wartość) * odległość (szerokość) między indeksami | 1 | 2026-09-22 |
 | Priorytet operatorów: pisze `a * b - c` zamiast `a * (b - c)` przy łączeniu mnożenia z odejmowaniem — brakujący nawias, wyłapane przez test widoczny | 1 | 2026-09-23 |
-| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin, `white_color_end_index` dla zer i `iterator` w Sort Colors — nie poprawione mimo uwagi) — mylące na code review, wraca mimo wcześniejszego feedbacku | 4 | 2026-10-08 |
+| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin, `white_color_end_index` dla zer i `iterator` w Sort Colors — nie poprawione mimo uwagi; 2026-10-11: znowu `iterator`, `two_start_index` wskazuje pozycję przed dwójkami) — mylące na code review, wraca mimo wcześniejszego feedbacku | 5 | 2026-10-11 |
 | Po trafieniu nie przesuwa wskaźników (albo liczy nowy indeks i nie przypisuje go z powrotem do `left`/`right`) → pętla nieskończona | 2 | 2026-10-06 |
 | Zakłada złą kolejność po `sort()` (myśli malejąco, Python sortuje rosnąco) → odwrócone ruchy wskaźników | 1 | 2026-10-06 |
 | Pomijanie duplikatów stałym skokiem (`+= 2`) zamiast pętli `while` po równych wartościach | 1 | 2026-10-06 |
