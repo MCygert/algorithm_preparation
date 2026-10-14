@@ -11,22 +11,12 @@ from typing import List
 
 class Solution:
     def removeDuplicates(self, nums: List[int]) -> int:
-        write_position = 0
+        writing_position = 0
         for i in range(len(nums)):
-            if i < 2:
-                write_position += 1
-            elif nums[i] != nums[write_position-2]:
-                nums[i], nums[write_position] = nums[write_position], nums[i]
-                write_position += 1
-        return write_position
-
-
-
-
-
-
-
-
+            if i < 2 or nums[writing_position-2] != nums[i]:
+                nums[writing_position] = nums[i]
+                writing_position += 1
+        return writing_position
 
 
 

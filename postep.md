@@ -186,6 +186,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-08 | LC 75 Sort Colors (celowane: nazewnictwo) | tablice + two pointers | 3 | 30 min | OK (5/5, 7/7 ukryte, perf n=10^6: 0.07s); nazewnictwo NIEZALICZONE — kolory w nazwach zamienione, `iterator` | 0 | 2026-10-09 |
 | 2026-10-11 | LC 75 Sort Colors — powtórka | tablice + two pointers | 1 | 20 min | OK (5/5, 7/7 ukryte, perf n=10^6: 0.04s); warunek `< x + 1` zamiast `<=`, `iterator` dalej w nazwie | 1 | 2026-10-18 |
 | 2026-10-11 | LC 80 Remove Duplicates from Sorted Array II (celowane: nazewnictwo) | tablice + two pointers | 3 | 40 min | OK (4/4, 7/7 ukryte, perf n=3·10^5: 0.013s); nazewnictwo OK (`write_position`, `i`); start od przesuwania elementów w lewo, warunek z `nums[left - 1]` (dopuszcza 1 kopię zamiast 2) | 0 | 2026-10-12 |
+| 2026-10-12 | LC 80 Remove Duplicates from Sorted Array II — powtórka | tablice + two pointers | brak | 10 min (kod ~5 min) | OK (4/4, 7/7 ukryte, perf n=3·10^5: 0.015s); nadpisanie zamiast swapu, warunek `nums[writing_position - 2]` poprawny, `i < 2` chroni przed ujemnym indeksem | 1 | 2026-10-19 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
