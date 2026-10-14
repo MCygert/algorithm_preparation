@@ -188,6 +188,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-11 | LC 80 Remove Duplicates from Sorted Array II (celowane: nazewnictwo) | tablice + two pointers | 3 | 40 min | OK (4/4, 7/7 ukryte, perf n=3·10^5: 0.013s); nazewnictwo OK (`write_position`, `i`); start od przesuwania elementów w lewo, warunek z `nums[left - 1]` (dopuszcza 1 kopię zamiast 2) | 0 | 2026-10-12 |
 | 2026-10-12 | LC 80 Remove Duplicates from Sorted Array II — powtórka | tablice + two pointers | brak | 10 min (kod ~5 min) | OK (4/4, 7/7 ukryte, perf n=3·10^5: 0.015s); nadpisanie zamiast swapu, warunek `nums[writing_position - 2]` poprawny, `i < 2` chroni przed ujemnym indeksem | 1 | 2026-10-19 |
 | 2026-10-13 | LC 88 Merge Sorted Array (celowane: nazewnictwo) | tablice + two pointers | 4 | — | NIEUDANA — po hincie 2 ukryte 4/7 (`nums1[-1]`/`nums2[-1]` po wyczerpaniu tablicy, `while > 0` pomija indeks 0, remis nieobsłużony w if/elif, łatka `if m == 0`); przy poprawce zanegowany warunek z `and` zamiast `or` → hint 4; recall od zera OK (4/4, 7/7, perf 0.016s); nazewnictwo częściowo NIEZALICZONE (`end_of_first_array`, `already_sorted`) | 0 | 2026-10-14 |
+| 2026-10-14 | LC 88 Merge Sorted Array — powtórka | tablice + two pointers | brak | 15 min | OK po własnej poprawce `reader_1 > 0` → `>= 0` po teście ukrytym (4/4, 7/7 ukryte, perf 0.015s); pętla po `nums2`, remis w jednej gałęzi, bez łatki `m == 0`; nazewnictwo OK (`reader_1`, `reader_2`, `writer`) | 1 | 2026-10-21 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -217,7 +218,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Wewnętrzny wskaźnik startuje od `i` zamiast `i + 1` — ten sam element użyty dwa razy w trójce | 2 | 2026-10-08 |
 | Usuwanie/wstawianie w środku listy (`pop(i)`, `insert(0, x)`, „przesuń wszystko w lewo”) w pętli — każda operacja O(n), całość O(n²); zamiast tego swap/nadpisanie O(1) | 2 | 2026-10-11 |
 | Wskaźnik przesuwany zawsze (albo nigdy), bez rozróżnienia, czy element pod nim jest już obejrzany (po swapie z lewej vs. z prawej) | 1 | 2026-10-08 |
-| Pętla po indeksie z warunkiem `> 0` zamiast `>= 0` — element pod indeksem 0 nigdy nie jest obsłużony | 1 | 2026-10-13 |
+| Pętla po indeksie z warunkiem `> 0` zamiast `>= 0` — element pod indeksem 0 nigdy nie jest obsłużony (2026-10-14: `reader_1 > 0` w warunku odczytu z nums1) | 2 | 2026-10-14 |
 | `if a < b` / `elif a > b` bez przypadku równości — przy remisie żadna gałąź się nie wykonuje, a wskaźnik zapisu i tak się przesuwa | 1 | 2026-10-13 |
 | Łatanie objawu specjalnym przypadkiem (`if m == 0: ...`) zamiast poprawienia głównej pętli, która powinna go obsłużyć | 1 | 2026-10-13 |
 

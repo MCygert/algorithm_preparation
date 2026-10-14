@@ -12,18 +12,17 @@ from typing import List
 
 class Solution:
     def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
-        read_1 = m - 1
-        read_2 = n - 1
-        write = m + n - 1
-        while read_2 >= 0:
-            if read_1 >= 0 and nums1[read_1] >= nums2[read_2]:
-                nums1[write] = nums1[read_1]
-                read_1 -= 1
+        reader_1 = m - 1
+        reader_2 = n - 1
+        writer = m + n - 1
+        while reader_2 >= 0:
+            if reader_1 >= 0 and nums1[reader_1] >= nums2[reader_2]:
+                nums1[writer] = nums1[reader_1]
+                reader_1 -= 1
             else:
-                nums1[write] = nums2[read_2]
-                read_2 -= 1
-            write -= 1
-
+                nums1[writer] = nums2[reader_2]
+                reader_2 -= 1
+            writer -= 1
 
 
 
