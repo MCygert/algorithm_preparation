@@ -146,7 +146,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 5 | 1 |
+| 1 | Tablice + two pointers | w trakcie | 6 | 1 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -187,6 +187,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-11 | LC 75 Sort Colors — powtórka | tablice + two pointers | 1 | 20 min | OK (5/5, 7/7 ukryte, perf n=10^6: 0.04s); warunek `< x + 1` zamiast `<=`, `iterator` dalej w nazwie | 1 | 2026-10-18 |
 | 2026-10-11 | LC 80 Remove Duplicates from Sorted Array II (celowane: nazewnictwo) | tablice + two pointers | 3 | 40 min | OK (4/4, 7/7 ukryte, perf n=3·10^5: 0.013s); nazewnictwo OK (`write_position`, `i`); start od przesuwania elementów w lewo, warunek z `nums[left - 1]` (dopuszcza 1 kopię zamiast 2) | 0 | 2026-10-12 |
 | 2026-10-12 | LC 80 Remove Duplicates from Sorted Array II — powtórka | tablice + two pointers | brak | 10 min (kod ~5 min) | OK (4/4, 7/7 ukryte, perf n=3·10^5: 0.015s); nadpisanie zamiast swapu, warunek `nums[writing_position - 2]` poprawny, `i < 2` chroni przed ujemnym indeksem | 1 | 2026-10-19 |
+| 2026-10-13 | LC 88 Merge Sorted Array (celowane: nazewnictwo) | tablice + two pointers | 4 | — | NIEUDANA — po hincie 2 ukryte 4/7 (`nums1[-1]`/`nums2[-1]` po wyczerpaniu tablicy, `while > 0` pomija indeks 0, remis nieobsłużony w if/elif, łatka `if m == 0`); przy poprawce zanegowany warunek z `and` zamiast `or` → hint 4; recall od zera OK (4/4, 7/7, perf 0.016s); nazewnictwo częściowo NIEZALICZONE (`end_of_first_array`, `already_sorted`) | 0 | 2026-10-14 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -204,18 +205,21 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji (Sort Colors: `zero_end_index` wyłączny, `two_start_index` = ostatni nieobejrzany → `<` zamiast `<=`, element pominięty) | 2 | 2026-10-11 |
 | W zadaniach typu „pole między dwoma punktami" liczy iloczyn samych wartości zamiast min(wartość) * odległość (szerokość) między indeksami | 1 | 2026-09-22 |
 | Priorytet operatorów: pisze `a * b - c` zamiast `a * (b - c)` przy łączeniu mnożenia z odejmowaniem — brakujący nawias, wyłapane przez test widoczny | 1 | 2026-09-23 |
-| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin, `white_color_end_index` dla zer i `iterator` w Sort Colors — nie poprawione mimo uwagi; 2026-10-11: znowu `iterator`, `two_start_index` wskazuje pozycję przed dwójkami) — mylące na code review, wraca mimo wcześniejszego feedbacku | 5 | 2026-10-11 |
+| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin, `white_color_end_index` dla zer i `iterator` w Sort Colors — nie poprawione mimo uwagi; 2026-10-11: znowu `iterator`, `two_start_index` wskazuje pozycję przed dwójkami; 2026-10-13: `end_of_first_array` dla ruchomego indeksu odczytu, `already_sorted` dla pozycji zapisu, „iterator” w rozmowie) — mylące na code review, wraca mimo wcześniejszego feedbacku | 6 | 2026-10-13 |
 | Po trafieniu nie przesuwa wskaźników (albo liczy nowy indeks i nie przypisuje go z powrotem do `left`/`right`) → pętla nieskończona | 2 | 2026-10-06 |
 | Zakłada złą kolejność po `sort()` (myśli malejąco, Python sortuje rosnąco) → odwrócone ruchy wskaźników | 1 | 2026-10-06 |
 | Pomijanie duplikatów stałym skokiem (`+= 2`) zamiast pętli `while` po równych wartościach | 1 | 2026-10-06 |
-| Ujemny indeks w Pythonie: `nums[i - 1]` przy `i = 0` czyta ostatni element zamiast „nic” | 2 | 2026-10-07 |
-| Zanegowany warunek `while` (`not x < right`) — pisze warunek stopu zamiast warunku kontynuacji, pętla nie rusza → pętla nieskończona wyżej | 1 | 2026-10-07 |
+| Ujemny indeks w Pythonie: `nums[i - 1]` przy `i = 0` czyta ostatni element zamiast „nic” (2026-10-13: czytanie `nums1[idx]` po wyczerpaniu tablicy, idx = -1 — cicho zły wynik, nie błąd) | 3 | 2026-10-13 |
+| Zanegowany warunek `while` (`not x < right`) — pisze warunek stopu zamiast warunku kontynuacji, pętla nie rusza → pętla nieskończona wyżej (2026-10-13: przy odwróceniu gałęzi zanegował jedną część warunku, ale zostawił `and` zamiast `or` — de Morgan) | 2 | 2026-10-13 |
 | Literówka w porównaniu: element porównany sam ze sobą (`nums[t] == nums[t]`) — warunek zawsze prawdziwy | 1 | 2026-10-07 |
 | `while left <= right` tam, gdzie wskaźniki muszą wskazywać różne elementy — ten sam element użyty dwa razy | 1 | 2026-10-07 |
 | `continue` na końcu ciała pętli zamiast na początku — pominięcie niczego nie pomija | 1 | 2026-10-07 |
 | Wewnętrzny wskaźnik startuje od `i` zamiast `i + 1` — ten sam element użyty dwa razy w trójce | 2 | 2026-10-08 |
 | Usuwanie/wstawianie w środku listy (`pop(i)`, `insert(0, x)`, „przesuń wszystko w lewo”) w pętli — każda operacja O(n), całość O(n²); zamiast tego swap/nadpisanie O(1) | 2 | 2026-10-11 |
 | Wskaźnik przesuwany zawsze (albo nigdy), bez rozróżnienia, czy element pod nim jest już obejrzany (po swapie z lewej vs. z prawej) | 1 | 2026-10-08 |
+| Pętla po indeksie z warunkiem `> 0` zamiast `>= 0` — element pod indeksem 0 nigdy nie jest obsłużony | 1 | 2026-10-13 |
+| `if a < b` / `elif a > b` bez przypadku równości — przy remisie żadna gałąź się nie wykonuje, a wskaźnik zapisu i tak się przesuwa | 1 | 2026-10-13 |
+| Łatanie objawu specjalnym przypadkiem (`if m == 0: ...`) zamiast poprawienia głównej pętli, która powinna go obsłużyć | 1 | 2026-10-13 |
 
 ---
 
