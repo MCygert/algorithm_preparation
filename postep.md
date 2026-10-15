@@ -146,7 +146,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 7 | 1 |
+| 1 | Tablice + two pointers | w trakcie | 8 | 2 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -192,6 +192,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-14 | LC 844 Backspace String Compare (celowane: ujemny indeks) | tablice + two pointers | 4 | 15 min (1. podejście) | NIEUDANA — źle zrozumiana treść (`#` jako podział, porównanie tylko części po ostatnim `#`), kopiuj-wklej `s` zamiast `t`; ukryte 1/6. Własna poprawka bez hinta: wersja z usuwaniem znaków, O(n²) (9/9 ukryte po rozszerzeniu testów). Wersja na indeksach O(1) pamięci: hint 2 → hint 4. Ujemny indeks tym razem pilnowany (`>= 0`). Recall przeniesiony na powtórkę | 0 | 2026-10-15 |
 | 2026-10-15 | LC 15 3Sum — powtórka | tablice + two pointers | brak | 15 min | OK (5/5, 6/6 ukryte, perf 0.31s); wszystkie dawne pułapki pod kontrolą; uwagi: `summary_of_three_numbers` (summary ≠ suma), wrócił zbędny `if len(nums) < 2`, w `while` odczyt elementu przed sprawdzeniem granic | 2 | 2026-11-14 |
 | 2026-10-15 | LC 844 Backspace String Compare — powtórka (recall wersji na indeksach) | tablice + two pointers | 3 | ~30 min | NIEUDANA — działa (8/8, 9/9 ukryte, perf 0.02s), ale: `while read_s > 0` w pętlach wewnętrznych pomija indeks 0 (hint 1), pętla zewnętrzna z `and` zamiast `or`, brak obsługi „skończył się tylko jeden napis” → odczyt `s[-1]` (hint 3); większość czasu na tym ostatnim warunku; nazewnictwo OK (`read_s`, `skip_s`) | 1 | 2026-10-16 |
+| 2026-10-15 | LC 167 Two Sum II (mock interview) | tablice + two pointers | brak | — | OK (4/4, 6/6 ukryte, perf n=10^5: 0.004s); słownik → dwa wskaźniki z poprawną złożonością obu; kod czysty od pierwszego uruchomienia | 0 | 2026-10-16 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -235,7 +236,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 
 | Data | Zadanie | Problem solving | Coding | Communication | Główny feedback |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-10-15 | LC 167 Two Sum II [Medium] | 3 | 4 | 3 | Kod i podejście dobre (słownik → dwa wskaźniki, O(n)/O(1), zero błędów). Do poprawy: uzasadnienie poprawności dopiero po dopytaniu (zboczenie w duplikaty), przejście przykładu wartościami zamiast indeksami, krótka lista przypadków testowych. Plus: dobre pytania doprecyzowujące |
 
 ---
 
