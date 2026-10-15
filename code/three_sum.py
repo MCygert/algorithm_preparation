@@ -9,26 +9,31 @@ class Solution:
     def threeSum(self, nums: List[int]) -> List[List[int]]:
         nums.sort()
         results = []
-        for i in range(len(nums) - 2):
+        if len(nums) < 2:
+            return []
+        for i in range(len(nums) -  2):
             if i > 0 and nums[i] == nums[i - 1]:
                 continue
-            left = i + 1
-            right = len(nums) - 1
-            while left < right:
-                sum_of_three = nums[i] + nums[left] + nums[right]
-                if sum_of_three == 0:
-                    results.append([nums[i], nums[left], nums[right]])
-                    left += 1
-                    right -= 1
-                    while left < right and nums[left] == nums[left - 1]:
-                        left += 1
-                    while right > left and nums[right] == nums[right + 1]:
-                        right -= 1
-                elif sum_of_three > 0:
-                    right -= 1
+            lower_index = i + 1
+            higher_index = len(nums) - 1
+            while lower_index < higher_index:
+                summary_of_three_numbers = nums[lower_index] + nums[i] + nums[higher_index]
+                if summary_of_three_numbers == 0:
+                    results.append([nums[lower_index], nums[i], nums[higher_index]])
+                    lower_index += 1
+                    higher_index -= 1
+                    while nums[lower_index] == nums[lower_index - 1] and lower_index < higher_index:
+                        lower_index += 1
+                    while nums[higher_index] == nums[higher_index + 1] and lower_index < higher_index:
+                        higher_index -= 1
+                elif summary_of_three_numbers > 0:
+                    higher_index -= 1
                 else:
-                    left += 1
+                    lower_index += 1
+
         return results
+
+
 
 
 

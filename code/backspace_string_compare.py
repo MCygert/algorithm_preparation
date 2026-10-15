@@ -6,31 +6,46 @@ https://leetcode.com/problems/backspace-string-compare/
 
 class Solution:
     def backspaceCompare(self, s: str, t: str) -> bool:
-        reader_s = 0
-        reader_t = 0
-        while reader_s <= len(s) - 1:
-            if s[reader_s] == "#":
-                if reader_s == 0:
-                    s = s[:reader_s] + s[reader_s+1:]
+        skip_s = 0
+        skip_t = 0
+        read_s = len(s) - 1
+        read_t = len(t) - 1
+        while read_s >= 0 or read_t >= 0:
+            while read_s >= 0:
+                if s[read_s] == "#":
+                    skip_s += 1
+                elif skip_s > 0:
+                    skip_s -= 1
                 else:
-                    s = s[:reader_s-1] + s[reader_s+1:]
-                    reader_s -= 1
-            else:
-                reader_s += 1
-        while reader_t <= len(t) - 1:
-            if t[reader_t] == "#":
-                if reader_t == 0:
-                    t = t[:reader_t] + t[reader_t+1:]
+                    break
+                read_s -= 1
+
+            while read_t >= 0:
+                if t[read_t] == "#":
+                    skip_t += 1
+                elif skip_t > 0:
+                    skip_t -= 1
                 else:
-                    t = t[:reader_t-1] + t[reader_t+1:]
-                    reader_t -= 1
-            else:
-                reader_t += 1
-        return s == t
+                    break
+                read_t-= 1
+            if read_t < 0 and read_s < 0:
+                return True
+            if read_t < 0 or read_s < 0:
+                return False
+            if s[read_s] != t[read_t]:
+                return False
+            read_s -= 1
+            read_t -= 1
+        return True
+
+                
 
 
 CASES = [
     # (args, expected)
+    (('a', 'aa'), False),
+    (('bbbextm', 'bbb#extm'), False),
+    (('xy#z', 'z'), False),
     (("ab#c", "ad#c"), True),
     (("ab##", "c#d#"), True),
     (("a#c", "b"), False),
