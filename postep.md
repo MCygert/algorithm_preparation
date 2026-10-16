@@ -193,6 +193,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-15 | LC 15 3Sum — powtórka | tablice + two pointers | brak | 15 min | OK (5/5, 6/6 ukryte, perf 0.31s); wszystkie dawne pułapki pod kontrolą; uwagi: `summary_of_three_numbers` (summary ≠ suma), wrócił zbędny `if len(nums) < 2`, w `while` odczyt elementu przed sprawdzeniem granic | 2 | 2026-11-14 |
 | 2026-10-15 | LC 844 Backspace String Compare — powtórka (recall wersji na indeksach) | tablice + two pointers | 3 | ~30 min | NIEUDANA — działa (8/8, 9/9 ukryte, perf 0.02s), ale: `while read_s > 0` w pętlach wewnętrznych pomija indeks 0 (hint 1), pętla zewnętrzna z `and` zamiast `or`, brak obsługi „skończył się tylko jeden napis” → odczyt `s[-1]` (hint 3); większość czasu na tym ostatnim warunku; nazewnictwo OK (`read_s`, `skip_s`) | 1 | 2026-10-16 |
 | 2026-10-15 | LC 167 Two Sum II (mock interview) | tablice + two pointers | brak | — | OK (4/4, 6/6 ukryte, perf n=10^5: 0.004s); słownik → dwa wskaźniki z poprawną złożonością obu; kod czysty od pierwszego uruchomienia | 0 | 2026-10-16 |
+| 2026-10-16 | LC 844 Backspace String Compare — powtórka (2. próba) | tablice + two pointers | brak | 8 min | OK (8/8, 9/9 ukryte, perf 0.019s); wersja na indeksach O(1): `>= 0` w pętlach wewnętrznych, `or` w zewnętrznej, jedno sprawdzenie „skończył się któryś → równe tylko, jeśli oba”; pozostała duplikacja pętli wewnętrznych | 1 | 2026-10-23 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`

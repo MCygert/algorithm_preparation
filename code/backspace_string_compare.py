@@ -19,7 +19,6 @@ class Solution:
                 else:
                     break
                 read_s -= 1
-
             while read_t >= 0:
                 if t[read_t] == "#":
                     skip_t += 1
@@ -27,18 +26,17 @@ class Solution:
                     skip_t -= 1
                 else:
                     break
-                read_t-= 1
-            if read_t < 0 and read_s < 0:
-                return True
-            if read_t < 0 or read_s < 0:
-                return False
+                read_t -= 1
+            if read_s < 0 or read_t < 0:
+                return read_s < 0 and read_t < 0
             if s[read_s] != t[read_t]:
                 return False
             read_s -= 1
             read_t -= 1
         return True
+            
 
-                
+
 
 
 CASES = [
