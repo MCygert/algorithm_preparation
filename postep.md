@@ -146,7 +146,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 8 | 2 |
+| 1 | Tablice + two pointers | w trakcie | 9 | 3 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -195,6 +195,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-15 | LC 167 Two Sum II (mock interview) | tablice + two pointers | brak | — | OK (4/4, 6/6 ukryte, perf n=10^5: 0.004s); słownik → dwa wskaźniki z poprawną złożonością obu; kod czysty od pierwszego uruchomienia | 0 | 2026-10-16 |
 | 2026-10-16 | LC 844 Backspace String Compare — powtórka (2. próba) | tablice + two pointers | brak | 8 min | OK (8/8, 9/9 ukryte, perf 0.019s); wersja na indeksach O(1): `>= 0` w pętlach wewnętrznych, `or` w zewnętrznej, jedno sprawdzenie „skończył się któryś → równe tylko, jeśli oba”; pozostała duplikacja pętli wewnętrznych | 1 | 2026-10-23 |
 | 2026-10-16 | LC 167 Two Sum II — powtórka | tablice + two pointers | brak | 5 min | OK (4/4, 6/6 ukryte, perf 0.003s); uzasadnienie poprawności nadal niepełne (najpierw „nie wyjdzie poza zakres”, potem „przesunięcie zmniejsza sumę” — bez „najmniejszy kandydat już za duży”) | 1 | 2026-10-23 |
+| 2026-10-16 | LC 283 Move Zeroes (celowane: O(n²) przez usuwanie w środku listy) | tablice + two pointers | 1 | 5 min + 10 min poprawki | OK po własnej poprawce po teście ukrytym (5/5, 7/7 ukryte, perf n=2·10^5: 0.008s); cel zaliczony — nadpisywanie O(n)/O(1), bez remove/insert; 1. podejście 3/7: zbędne `i > 0` pomijało indeks 0, przy `write == read` zapis liczby i od razu `0` w tę samą komórkę; `sorted_numbers` jako nazwa pozycji zapisu | 0 | 2026-10-17 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -212,7 +213,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji (Sort Colors: `zero_end_index` wyłączny, `two_start_index` = ostatni nieobejrzany → `<` zamiast `<=`, element pominięty) | 2 | 2026-10-11 |
 | W zadaniach typu „pole między dwoma punktami" liczy iloczyn samych wartości zamiast min(wartość) * odległość (szerokość) między indeksami | 1 | 2026-09-22 |
 | Priorytet operatorów: pisze `a * b - c` zamiast `a * (b - c)` przy łączeniu mnożenia z odejmowaniem — brakujący nawias, wyłapane przez test widoczny | 1 | 2026-09-23 |
-| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin, `white_color_end_index` dla zer i `iterator` w Sort Colors — nie poprawione mimo uwagi; 2026-10-11: znowu `iterator`, `two_start_index` wskazuje pozycję przed dwójkami; 2026-10-13: `end_of_first_array` dla ruchomego indeksu odczytu, `already_sorted` dla pozycji zapisu, „iterator” w rozmowie; 2026-10-14: `end_of_s` dla ruchomego indeksu, `comparator`; 2026-10-15: `summary_of_three_numbers` dla sumy) — mylące na code review, wraca mimo wcześniejszego feedbacku | 8 | 2026-10-15 |
+| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin, `white_color_end_index` dla zer i `iterator` w Sort Colors — nie poprawione mimo uwagi; 2026-10-11: znowu `iterator`, `two_start_index` wskazuje pozycję przed dwójkami; 2026-10-13: `end_of_first_array` dla ruchomego indeksu odczytu, `already_sorted` dla pozycji zapisu, „iterator” w rozmowie; 2026-10-14: `end_of_s` dla ruchomego indeksu, `comparator`; 2026-10-15: `summary_of_three_numbers` dla sumy; 2026-10-16: `sorted_numbers` dla pozycji zapisu) — mylące na code review, wraca mimo wcześniejszego feedbacku | 9 | 2026-10-16 |
 | Po trafieniu nie przesuwa wskaźników (albo liczy nowy indeks i nie przypisuje go z powrotem do `left`/`right`) → pętla nieskończona | 2 | 2026-10-06 |
 | Zakłada złą kolejność po `sort()` (myśli malejąco, Python sortuje rosnąco) → odwrócone ruchy wskaźników | 1 | 2026-10-06 |
 | Pomijanie duplikatów stałym skokiem (`+= 2`) zamiast pętli `while` po równych wartościach | 1 | 2026-10-06 |
@@ -220,11 +221,11 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Zanegowany warunek `while` (`not x < right`) — pisze warunek stopu zamiast warunku kontynuacji, pętla nie rusza → pętla nieskończona wyżej (2026-10-13: przy odwróceniu gałęzi zanegował jedną część warunku, ale zostawił `and` zamiast `or` — de Morgan; 2026-10-15: „pętla ma się skończyć, gdy oba się skończą” zapisane jako `while a >= 0 and b >= 0`) | 3 | 2026-10-15 |
 | Literówka w porównaniu: element porównany sam ze sobą (`nums[t] == nums[t]`) — warunek zawsze prawdziwy | 1 | 2026-10-07 |
 | `while left <= right` tam, gdzie wskaźniki muszą wskazywać różne elementy — ten sam element użyty dwa razy | 1 | 2026-10-07 |
-| `continue` na końcu ciała pętli zamiast na początku — pominięcie niczego nie pomija | 1 | 2026-10-07 |
+| `continue` na końcu ciała pętli zamiast na początku — pominięcie niczego nie pomija (2026-10-16: `else: continue` jako ostatnia instrukcja pętli) | 2 | 2026-10-16 |
 | Wewnętrzny wskaźnik startuje od `i` zamiast `i + 1` — ten sam element użyty dwa razy w trójce | 2 | 2026-10-08 |
 | Usuwanie/wstawianie w środku listy (`pop(i)`, `insert(0, x)`, „przesuń wszystko w lewo”) w pętli — każda operacja O(n), całość O(n²); zamiast tego swap/nadpisanie O(1) (2026-10-14: kasowanie znaków przez sklejanie wycinków napisu) | 3 | 2026-10-14 |
 | Wskaźnik przesuwany zawsze (albo nigdy), bez rozróżnienia, czy element pod nim jest już obejrzany (po swapie z lewej vs. z prawej) | 1 | 2026-10-08 |
-| Pętla po indeksie z warunkiem `> 0` zamiast `>= 0` — element pod indeksem 0 nigdy nie jest obsłużony (2026-10-14: `reader_1 > 0` w warunku odczytu z nums1; 2026-10-15: `while read_s > 0` w LC 844) | 3 | 2026-10-15 |
+| Pętla po indeksie z warunkiem `> 0` zamiast `>= 0` — element pod indeksem 0 nigdy nie jest obsłużony (2026-10-14: `reader_1 > 0` w warunku odczytu z nums1; 2026-10-15: `while read_s > 0` w LC 844; 2026-10-16: zbędne `if i > 0` w Move Zeroes — „na wszelki wypadek” przy pętli, która nie czyta `i - 1`) | 4 | 2026-10-16 |
 | `if a < b` / `elif a > b` bez przypadku równości — przy remisie żadna gałąź się nie wykonuje, a wskaźnik zapisu i tak się przesuwa | 1 | 2026-10-13 |
 | Łatanie objawu specjalnym przypadkiem (`if m == 0: ...`) zamiast poprawienia głównej pętli, która powinna go obsłużyć | 1 | 2026-10-13 |
 | Źle zrozumiana treść zadania — kod pisany bez ręcznego przejścia przykładu (LC 844: `#` jako „enter”, a nie backspace); widoczne testy przeszły przypadkiem | 1 | 2026-10-14 |
@@ -232,6 +233,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Martwa gałąź: wewnętrzny `if` sprzeczny z warunkiem zewnętrznym (`if ... and reader_s > 0:` → w środku `if reader_s == 0:`) | 1 | 2026-10-14 |
 | W warunku z `and` najpierw odczyt elementu, potem sprawdzenie granic (`while nums[l] == nums[l - 1] and l < r`) — przy innych danych odczyt poza zakresem; granice zawsze pierwsze | 1 | 2026-10-15 |
 | Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania | 2 | 2026-10-16 |
+| Dwa przypisania do komórek, które mogą być tą samą komórką (`nums[w] = nums[i]; nums[i] = 0` przy `w == i`) — drugie nadpisuje pierwsze; sprawdzić przypadek „ten sam indeks” albo użyć zamiany | 1 | 2026-10-16 |
 
 ---
 
