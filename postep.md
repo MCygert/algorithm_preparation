@@ -194,6 +194,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-15 | LC 844 Backspace String Compare — powtórka (recall wersji na indeksach) | tablice + two pointers | 3 | ~30 min | NIEUDANA — działa (8/8, 9/9 ukryte, perf 0.02s), ale: `while read_s > 0` w pętlach wewnętrznych pomija indeks 0 (hint 1), pętla zewnętrzna z `and` zamiast `or`, brak obsługi „skończył się tylko jeden napis” → odczyt `s[-1]` (hint 3); większość czasu na tym ostatnim warunku; nazewnictwo OK (`read_s`, `skip_s`) | 1 | 2026-10-16 |
 | 2026-10-15 | LC 167 Two Sum II (mock interview) | tablice + two pointers | brak | — | OK (4/4, 6/6 ukryte, perf n=10^5: 0.004s); słownik → dwa wskaźniki z poprawną złożonością obu; kod czysty od pierwszego uruchomienia | 0 | 2026-10-16 |
 | 2026-10-16 | LC 844 Backspace String Compare — powtórka (2. próba) | tablice + two pointers | brak | 8 min | OK (8/8, 9/9 ukryte, perf 0.019s); wersja na indeksach O(1): `>= 0` w pętlach wewnętrznych, `or` w zewnętrznej, jedno sprawdzenie „skończył się któryś → równe tylko, jeśli oba”; pozostała duplikacja pętli wewnętrznych | 1 | 2026-10-23 |
+| 2026-10-16 | LC 167 Two Sum II — powtórka | tablice + two pointers | brak | 5 min | OK (4/4, 6/6 ukryte, perf 0.003s); uzasadnienie poprawności nadal niepełne (najpierw „nie wyjdzie poza zakres”, potem „przesunięcie zmniejsza sumę” — bez „najmniejszy kandydat już za duży”) | 1 | 2026-10-23 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -230,6 +231,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Zduplikowany kod dla dwóch wejść zamiast funkcji pomocniczej → błąd kopiuj-wklej (druga pętla czyta `s` zamiast `t`) | 1 | 2026-10-14 |
 | Martwa gałąź: wewnętrzny `if` sprzeczny z warunkiem zewnętrznym (`if ... and reader_s > 0:` → w środku `if reader_s == 0:`) | 1 | 2026-10-14 |
 | W warunku z `and` najpierw odczyt elementu, potem sprawdzenie granic (`while nums[l] == nums[l - 1] and l < r`) — przy innych danych odczyt poza zakresem; granice zawsze pierwsze | 1 | 2026-10-15 |
+| Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania | 2 | 2026-10-16 |
 
 ---
 
