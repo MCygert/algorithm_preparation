@@ -146,7 +146,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 9 | 3 |
+| 1 | Tablice + two pointers | w trakcie | 10 | 3 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -196,6 +196,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-16 | LC 844 Backspace String Compare — powtórka (2. próba) | tablice + two pointers | brak | 8 min | OK (8/8, 9/9 ukryte, perf 0.019s); wersja na indeksach O(1): `>= 0` w pętlach wewnętrznych, `or` w zewnętrznej, jedno sprawdzenie „skończył się któryś → równe tylko, jeśli oba”; pozostała duplikacja pętli wewnętrznych | 1 | 2026-10-23 |
 | 2026-10-16 | LC 167 Two Sum II — powtórka | tablice + two pointers | brak | 5 min | OK (4/4, 6/6 ukryte, perf 0.003s); uzasadnienie poprawności nadal niepełne (najpierw „nie wyjdzie poza zakres”, potem „przesunięcie zmniejsza sumę” — bez „najmniejszy kandydat już za duży”) | 1 | 2026-10-23 |
 | 2026-10-16 | LC 283 Move Zeroes (celowane: O(n²) przez usuwanie w środku listy) | tablice + two pointers | 1 | 5 min + 10 min poprawki | OK po własnej poprawce po teście ukrytym (5/5, 7/7 ukryte, perf n=2·10^5: 0.008s); cel zaliczony — nadpisywanie O(n)/O(1), bez remove/insert; 1. podejście 3/7: zbędne `i > 0` pomijało indeks 0, przy `write == read` zapis liczby i od razu `0` w tę samą komórkę; `sorted_numbers` jako nazwa pozycji zapisu | 0 | 2026-10-17 |
+| 2026-10-16 | LC 977 Squares of a Sorted Array (celowane: `> 0` vs `>= 0`, indeks 0) | tablice + two pointers | 3 | — | NIEDOKOŃCZONE — wersja z sortowaniem O(n log n) działa (4/4 widoczne; ukryte nieuruchomione); złożoność podana jako O(n · n log n) zamiast O(n + n log n) = O(n log n). Wersja O(n) zaprojektowana samodzielnie (punkt podziału ujemne/nieujemne + dwa wskaźniki na zewnątrz + zapis do nowej listy), ale obsługę brzegów (prawy = len(nums) / lewy = -1 jako pusta strona zamiast przypadku specjalnego „wszystkie ujemne”) podałem → hint 3; kodu O(n) brak — do napisania przy powtórce | 0 | 2026-10-17 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -227,13 +228,14 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Wskaźnik przesuwany zawsze (albo nigdy), bez rozróżnienia, czy element pod nim jest już obejrzany (po swapie z lewej vs. z prawej) | 1 | 2026-10-08 |
 | Pętla po indeksie z warunkiem `> 0` zamiast `>= 0` — element pod indeksem 0 nigdy nie jest obsłużony (2026-10-14: `reader_1 > 0` w warunku odczytu z nums1; 2026-10-15: `while read_s > 0` w LC 844; 2026-10-16: zbędne `if i > 0` w Move Zeroes — „na wszelki wypadek” przy pętli, która nie czyta `i - 1`) | 4 | 2026-10-16 |
 | `if a < b` / `elif a > b` bez przypadku równości — przy remisie żadna gałąź się nie wykonuje, a wskaźnik zapisu i tak się przesuwa | 1 | 2026-10-13 |
-| Łatanie objawu specjalnym przypadkiem (`if m == 0: ...`) zamiast poprawienia głównej pętli, która powinna go obsłużyć | 1 | 2026-10-13 |
+| Łatanie objawu specjalnym przypadkiem (`if m == 0: ...`) zamiast poprawienia głównej pętli, która powinna go obsłużyć (2026-10-16: osobna ścieżka „wszystkie ujemne → nadpisz od 0” w LC 977, do tego w złej kolejności) | 2 | 2026-10-16 |
 | Źle zrozumiana treść zadania — kod pisany bez ręcznego przejścia przykładu (LC 844: `#` jako „enter”, a nie backspace); widoczne testy przeszły przypadkiem | 1 | 2026-10-14 |
 | Zduplikowany kod dla dwóch wejść zamiast funkcji pomocniczej → błąd kopiuj-wklej (druga pętla czyta `s` zamiast `t`) | 1 | 2026-10-14 |
 | Martwa gałąź: wewnętrzny `if` sprzeczny z warunkiem zewnętrznym (`if ... and reader_s > 0:` → w środku `if reader_s == 0:`) | 1 | 2026-10-14 |
 | W warunku z `and` najpierw odczyt elementu, potem sprawdzenie granic (`while nums[l] == nums[l - 1] and l < r`) — przy innych danych odczyt poza zakresem; granice zawsze pierwsze | 1 | 2026-10-15 |
 | Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania | 2 | 2026-10-16 |
 | Dwa przypisania do komórek, które mogą być tą samą komórką (`nums[w] = nums[i]; nums[i] = 0` przy `w == i`) — drugie nadpisuje pierwsze; sprawdzić przypadek „ten sam indeks” albo użyć zamiany | 1 | 2026-10-16 |
+| Złożoność kroków wykonywanych po kolei liczona jako iloczyn (O(n) pętla + sort → „O(n · n log n)”) zamiast sumy; mnoży się tylko przy zagnieżdżeniu | 1 | 2026-10-16 |
 
 ---
 
