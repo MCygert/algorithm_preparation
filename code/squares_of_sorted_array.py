@@ -1,16 +1,37 @@
 """
 LC 977 — Squares of a Sorted Array  [Easy]
 https://leetcode.com/problems/squares-of-a-sorted-array/
+
+Follow-up z treści LC: rozwiązanie w czasie O(n).
 """
 from typing import List
 
 
 class Solution:
     def sortedSquares(self, nums: List[int]) -> List[int]:
+        lowest_number = abs(nums[0])
+        index_of_number_nearest_zero = 0
+        results = []
         for i in range(len(nums)):
-            nums[i] = nums[i] ** 2
-        nums.sort()
-        return nums 
+            if abs(nums[i]) < lowest_number:
+                index_of_number_nearest_zero = i
+                lowest_number = abs(nums[i])
+        left = index_of_number_nearest_zero
+        right = index_of_number_nearest_zero + 1
+        while (left >= 0) or (right <= (len(nums) - 1)):
+            if right > (len(nums) - 1) and left >= 0:
+                results.append(nums[left]**2)
+                left -= 1
+            elif left < 0 and right <= len(nums) - 1:
+                results.append(nums[right]**2)
+                right += 1
+            elif abs(nums[right]) < abs(nums[left]):
+                results.append(nums[right]**2)
+                right += 1
+            else:
+                results.append(nums[left]**2)
+                left -= 1
+        return results
 
 
 
