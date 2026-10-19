@@ -10,23 +10,20 @@ from typing import List
 
 class Solution:
     def moveZeroes(self, nums: List[int]) -> None:
-        write_position = 0
+        write = 0
         for i in range(len(nums)):
             if nums[i] != 0:
-                write_number = nums[i]
-                nums[i] = 0
-                nums[write_position] = write_number
-                write_position += 1
-
+                nums[i], nums[write] = nums[write], nums[i]
+                write += 1
 
 
 CASES = [
     # (args, expected_nums) — porównujemy nums PO wywołaniu
-    (([1,2,3],), [1,2,3]),
     (([0, 1, 0, 3, 12],), [1, 3, 12, 0, 0]),
     (([0],), [0]),
     (([1],), [1]),
     (([0, 0, 0],), [0, 0, 0]),
+    (([1, 2, 3],), [1, 2, 3]),
 ]
 
 
