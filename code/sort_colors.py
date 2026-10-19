@@ -9,23 +9,26 @@ from typing import List
 
 class Solution:
     def sortColors(self, nums: List[int]) -> None:
-        zero_end_index = 0
-        two_start_index = len(nums) - 1 
-        iterator = 0
-        while iterator < (two_start_index + 1):
-            if nums[iterator] == 2:
-                nums[two_start_index], nums[iterator] = nums[iterator], nums[two_start_index]
-                two_start_index -= 1
-            elif nums[iterator] == 0:
-                nums[zero_end_index], nums[iterator] = nums[iterator], nums[zero_end_index]
-                zero_end_index += 1
-                iterator += 1
+        left = 0
+        right = len(nums) - 1
+        comparator = 0
+        while comparator <= right:
+            if nums[comparator] == 0:
+                nums[comparator], nums[left] = nums[left], nums[comparator]
+                left += 1
+                comparator += 1
+            elif nums[comparator] == 2:
+                nums[comparator], nums[right] = nums[right], nums[comparator]
+                right -= 1
             else:
-                iterator += 1
+                comparator += 1
+
+
 
 
 CASES = [
     # (args, expected)
+    (([1,2,0],), [0,1,2]),
     (([2, 0, 2, 1, 1, 0],), [0, 0, 1, 1, 2, 2]),
     (([2, 0, 1],), [0, 1, 2]),
     (([1],), [1]),
