@@ -146,7 +146,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 10 | 3 |
+| 1 | Tablice + two pointers | w trakcie | 11 | 4 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -201,6 +201,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-19 | LC 977 Squares of a Sorted Array — powtórka (wersja O(n)) | tablice + two pointers | brak | 22 min (~8 min na szukanie literówki `append[]`) | OK (4/4, 6/6 ukryte, perf n=2·10^5: 0.07s); punkt podziału + dwa wskaźniki na zewnątrz, brzegi bez przypadku specjalnego (`right = len(nums)` / `left = -1` jako pusta strona), `>= 0`, `or` w pętli zewnętrznej, remis w `else`; uwagi: `lowest_number` dla najmniejszej wartości bezwzględnej, `<= len(nums) - 1` zamiast `< len(nums)`, zbędne warunki w gałęziach; prostsza wersja (wskaźniki od końców do środka, zapis od końca wyniku) omówiona w review | 1 | 2026-10-26 |
 | 2026-10-19 | LC 75 Sort Colors — powtórka | tablice + two pointers | brak | 20 min (z poprawką) | OK po własnej poprawce po teście ukrytym (6/6, 7/7 ukryte, perf n=10^6: 0.067s); 1. podejście 4/7 — bieżący wskaźnik przesuwany także po zamianie z prawym końcem (nieobejrzany element pominięty); konwencja granic spójna (`right` = ostatni nieobejrzany, `<=`); nazewnictwo częściowo NIEZALICZONE (`comparator` dla indeksu odczytu, `left`/`right` bez znaczenia) | 1 | 2026-10-26 |
 | 2026-10-19 | LC 80 Remove Duplicates from Sorted Array II — powtórka | tablice + two pointers | brak | 15 min | OK (4/4, 7/7 ukryte, perf n=3·10^5: 0.014s); porównanie z `nums[write - 2]` (już zapisany wynik), ochrona `write < 2` zamiast `i < 2`; nazewnictwo OK (`write`, `i`); drobiazg: `write +=1` (PEP 8) | 2 | 2026-11-18 |
+| 2026-10-20 | LC 881 Boats to Save People (mock interview) | tablice + two pointers | brak | — | OK (5/5, 6/6 ukryte, perf n=5·10^4: 0.006s); sort + dwa wskaźniki od końców od razu, kod poprawny przy pierwszym uruchomieniu, `while left <= right` bez przypadku specjalnego dla środkowej osoby (po dopytaniu); uzasadnienie „za ciężki → płynie sam” poprawne, uzasadnienia „pasuje → paruj z najlżejszym” brak mimo trzech pytań, chwilowe porzucenie poprawnego podejścia po pytaniu o uzasadnienie | 0 | 2026-10-21 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -237,7 +238,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Zduplikowany kod dla dwóch wejść zamiast funkcji pomocniczej → błąd kopiuj-wklej (druga pętla czyta `s` zamiast `t`) | 1 | 2026-10-14 |
 | Martwa gałąź: wewnętrzny `if` sprzeczny z warunkiem zewnętrznym (`if ... and reader_s > 0:` → w środku `if reader_s == 0:`) | 1 | 2026-10-14 |
 | W warunku z `and` najpierw odczyt elementu, potem sprawdzenie granic (`while nums[l] == nums[l - 1] and l < r`) — przy innych danych odczyt poza zakresem; granice zawsze pierwsze | 1 | 2026-10-15 |
-| Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania | 2 | 2026-10-16 |
+| Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania (2026-10-20, mock LC 881: brak argumentu, dlaczego parowanie najlżejszego z najcięższym jest bezpieczne — mimo trzech pytań; na pytanie „uzasadnij” odpowiedź „masz rację” i zmiana podejścia na inne) | 3 | 2026-10-20 |
 | Dwa przypisania do komórek, które mogą być tą samą komórką (`nums[w] = nums[i]; nums[i] = 0` przy `w == i`) — drugie nadpisuje pierwsze; sprawdzić przypadek „ten sam indeks” albo użyć zamiany | 1 | 2026-10-16 |
 | Złożoność kroków wykonywanych po kolei liczona jako iloczyn (O(n) pętla + sort → „O(n · n log n)”) zamiast sumy; mnoży się tylko przy zagnieżdżeniu | 1 | 2026-10-16 |
 | Wywołanie metody z nawiasami kwadratowymi (`results.append[x]` zamiast `results.append(x)`) — `TypeError: 'builtin_function_or_method' object is not subscriptable`; ~8 min szukania — komunikat wskazuje linię i typ obiektu, warto czytać go od razu | 1 | 2026-10-19 |
@@ -249,6 +250,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Data | Zadanie | Problem solving | Coding | Communication | Główny feedback |
 |---|---|---|---|---|---|
 | 2026-10-15 | LC 167 Two Sum II [Medium] | 3 | 4 | 3 | Kod i podejście dobre (słownik → dwa wskaźniki, O(n)/O(1), zero błędów). Do poprawy: uzasadnienie poprawności dopiero po dopytaniu (zboczenie w duplikaty), przejście przykładu wartościami zamiast indeksami, krótka lista przypadków testowych. Plus: dobre pytania doprecyzowujące |
+| 2026-10-20 | LC 881 Boats to Save People [Medium] | 3 | 4 | 2 | Podejście (sort + dwa wskaźniki) od razu i poprawne, dobry argument dla gałęzi „za ciężko”; kod czysty, 6/6 ukryte od pierwszego uruchomienia. Do poprawy: podejście opisane w połowie (brak gałęzi „pasuje” do dopytania), trace przykładu dopiero po drugiej prośbie, przy pytaniu „dlaczego to bezpieczne” zgoda z rzekomą krytyką i zmiana na gorsze podejście, uzasadnienie zachłanności nie padło. Plus: trzy sensowne pytania doprecyzowujące, poprawna złożoność pamięciowa sortowania |
 
 ---
 
