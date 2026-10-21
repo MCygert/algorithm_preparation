@@ -6,28 +6,31 @@ Wg treści LC: funkcja nic nie zwraca — wynik ma się znaleźć w nums1 (in-pl
 len(nums1) == m + n; ostatnie n pozycji nums1 to zera-wypełniacze.
 Sprawdzana jest zawartość nums1 po wywołaniu.
 """
-from tkinter import W
 from typing import List
 
 
 class Solution:
     def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
-        reader_1 = m - 1
-        reader_2 = n - 1
+        nums1_reader = m - 1
+        nums2_reader = n - 1
         writer = m + n - 1
-        while reader_2 >= 0:
-            if reader_1 >= 0 and nums1[reader_1] >= nums2[reader_2]:
-                nums1[writer] = nums1[reader_1]
-                reader_1 -= 1
+        while writer >= 0:
+            if nums2_reader < 0 or nums1_reader >= 0 and nums1[nums1_reader] > nums2[nums2_reader]:
+                nums1[writer] = nums1[nums1_reader]
+                nums1_reader -= 1
+            elif nums2_reader < 0:
+                nums1[writer] = nums1[nums1_reader]
+                nums1_reader -= 1
             else:
-                nums1[writer] = nums2[reader_2]
-                reader_2 -= 1
+                nums1[writer] = nums2[nums2_reader]
+                nums2_reader -= 1
             writer -= 1
 
 
 
 CASES = [
     # (args, expected_nums1) — porównujemy nums1 PO wywołaniu
+    (([4, 5, 6, 0, 0, 0], 3, [1, 2, 3], 3), [1, 2, 3, 4, 5, 6]),
     (([1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3), [1, 2, 2, 3, 5, 6]),
     (([1], 1, [], 0), [1]),
     (([0], 0, [1], 1), [1]),
