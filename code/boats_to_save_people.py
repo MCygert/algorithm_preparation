@@ -12,13 +12,13 @@ from typing import List
 
 class Solution:
     def numRescueBoats(self, people: List[int], limit: int) -> int:
-        number_of_boats = 0
-        people.sort()
         left = 0
+        people.sort()
         right = len(people) - 1
+        number_of_boats = 0
         while left <= right:
-            total_weight = people[left] + people[right]
-            if total_weight > limit:
+            total = people[left] + people[right]
+            if total > limit:
                 number_of_boats += 1
                 right -= 1
             else:
@@ -26,6 +26,7 @@ class Solution:
                 right -= 1
                 left += 1
         return number_of_boats
+
 
 
 
