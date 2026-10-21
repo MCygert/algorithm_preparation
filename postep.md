@@ -146,7 +146,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 11 | 4 |
+| 1 | Tablice + two pointers | w trakcie | 12 | 5 |
 | 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -204,6 +204,7 @@ Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
 | 2026-10-20 | LC 881 Boats to Save People (mock interview) | tablice + two pointers | brak | — | OK (5/5, 6/6 ukryte, perf n=5·10^4: 0.006s); sort + dwa wskaźniki od końców od razu, kod poprawny przy pierwszym uruchomieniu, `while left <= right` bez przypadku specjalnego dla środkowej osoby (po dopytaniu); uzasadnienie „za ciężki → płynie sam” poprawne, uzasadnienia „pasuje → paruj z najlżejszym” brak mimo trzech pytań, chwilowe porzucenie poprawnego podejścia po pytaniu o uzasadnienie | 0 | 2026-10-21 |
 | 2026-10-21 | LC 88 Merge Sorted Array — powtórka | tablice + two pointers | brak | 20 min (z poprawkami) | OK po własnej poprawce po teście ukrytym (5/5, 7/7 ukryte, perf 0.016s); 1. podejście 5/7 — `nums1_reader > 0` (indeks 0 pominięty); po zmianie na `>= 0` odczyt `nums2[nums2_reader]` przy wyczerpanym `nums2` → `IndexError` na pustym `nums2`, załatany `if nums2_reader < 0: return`; po pytaniu o przyczynę łatki samodzielna przeróbka: `nums2_reader < 0 or ...` w warunku, ale martwy `elif nums2_reader < 0` i `a or b and c` bez nawiasów; pętla `while writer >= 0` zamiast `while nums2_reader >= 0` (wersja z 2026-10-14 nie odtworzona); nazewnictwo OK | 2 | 2026-11-20 |
 | 2026-10-21 | LC 881 Boats to Save People — powtórka | tablice + two pointers | brak | 2 min | OK (5/5, 6/6 ukryte, perf n=5·10^4: 0.006s); kod jak na mocku, duplikacja `number_of_boats += 1` / `right -= 1` w obu gałęziach nadal nie usunięta; uzasadnienie poprawności (o które prosiłem) nie podane — świadoma decyzja | 1 | 2026-10-28 |
+| 2026-10-21 | LC 415 Add Strings (celowane: `> 0`/indeks 0, ujemny indeks, łatanie objawu, `and`/`or` w warunku pętli) | tablice + two pointers | 1 | 18 min (obie próby) | OK po własnej poprawce (6/6, 7/7 ukryte, perf 6·10^5 cyfr: 0.16s); 1. próba obeszła zakaz z treści — ręczna zamiana całego napisu na int (`transform_to_int`, `sum` zasłania builtin), perf 87s (O(n²) na dużych intach); 2. próba: `>= 0`, `or`, odczyt chroniony przed ujemnym indeksem, ale carry gubione po wyjściu z pętli (ukryte 4/7); po naprowadzeniu „co się dzieje po wyjściu z pętli” (hint 1) poprawka w warunku pętli (`or carry`), bez łatki za pętlą; uwagi: `first_number`/`second_number` dla cyfr, brak spacji wokół operatorów | 0 | 2026-10-22 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -221,7 +222,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji (Sort Colors: `zero_end_index` wyłączny, `two_start_index` = ostatni nieobejrzany → `<` zamiast `<=`, element pominięty) | 2 | 2026-10-11 |
 | W zadaniach typu „pole między dwoma punktami" liczy iloczyn samych wartości zamiast min(wartość) * odległość (szerokość) między indeksami | 1 | 2026-09-22 |
 | Priorytet operatorów: pisze `a * b - c` zamiast `a * (b - c)` przy łączeniu mnożenia z odejmowaniem — brakujący nawias, wyłapane przez test widoczny | 1 | 2026-09-23 |
-| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin, `white_color_end_index` dla zer i `iterator` w Sort Colors — nie poprawione mimo uwagi; 2026-10-11: znowu `iterator`, `two_start_index` wskazuje pozycję przed dwójkami; 2026-10-13: `end_of_first_array` dla ruchomego indeksu odczytu, `already_sorted` dla pozycji zapisu, „iterator” w rozmowie; 2026-10-14: `end_of_s` dla ruchomego indeksu, `comparator`; 2026-10-15: `summary_of_three_numbers` dla sumy; 2026-10-16: `sorted_numbers` dla pozycji zapisu; 2026-10-19: `lowest_number` dla najmniejszej wartości bezwzględnej, `comparator` dla indeksu odczytu w Sort Colors — drugi raz to samo słowo) — mylące na code review, wraca mimo wcześniejszego feedbacku | 11 | 2026-10-19 |
+| Nazewnictwo zmiennych nieadekwatne do znaczenia (np. `diff`/`temp_diff` dla pola powierzchni, `sum` zasłaniające builtin, `white_color_end_index` dla zer i `iterator` w Sort Colors — nie poprawione mimo uwagi; 2026-10-11: znowu `iterator`, `two_start_index` wskazuje pozycję przed dwójkami; 2026-10-13: `end_of_first_array` dla ruchomego indeksu odczytu, `already_sorted` dla pozycji zapisu, „iterator” w rozmowie; 2026-10-14: `end_of_s` dla ruchomego indeksu, `comparator`; 2026-10-15: `summary_of_three_numbers` dla sumy; 2026-10-16: `sorted_numbers` dla pozycji zapisu; 2026-10-19: `lowest_number` dla najmniejszej wartości bezwzględnej, `comparator` dla indeksu odczytu w Sort Colors — drugi raz to samo słowo; 2026-10-21: `sum` znowu zasłania builtin, `first_number`/`second_number` dla cyfr) — mylące na code review, wraca mimo wcześniejszego feedbacku | 12 | 2026-10-21 |
 | Po trafieniu nie przesuwa wskaźników (albo liczy nowy indeks i nie przypisuje go z powrotem do `left`/`right`) → pętla nieskończona | 2 | 2026-10-06 |
 | Zakłada złą kolejność po `sort()` (myśli malejąco, Python sortuje rosnąco) → odwrócone ruchy wskaźników | 1 | 2026-10-06 |
 | Pomijanie duplikatów stałym skokiem (`+= 2`) zamiast pętli `while` po równych wartościach | 1 | 2026-10-06 |
@@ -244,6 +245,8 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Dwa przypisania do komórek, które mogą być tą samą komórką (`nums[w] = nums[i]; nums[i] = 0` przy `w == i`) — drugie nadpisuje pierwsze; sprawdzić przypadek „ten sam indeks” albo użyć zamiany | 1 | 2026-10-16 |
 | Złożoność kroków wykonywanych po kolei liczona jako iloczyn (O(n) pętla + sort → „O(n · n log n)”) zamiast sumy; mnoży się tylko przy zagnieżdżeniu | 1 | 2026-10-16 |
 | Wywołanie metody z nawiasami kwadratowymi (`results.append[x]` zamiast `results.append(x)`) — `TypeError: 'builtin_function_or_method' object is not subscriptable`; ~8 min szukania — komunikat wskazuje linię i typ obiektu, warto czytać go od razu | 1 | 2026-10-19 |
+| Obejście ograniczenia z treści zamiast zrozumienia jego celu (LC 415: zakaz `int(num1)` → ręczna zamiana całego napisu na int; formalnie zgodne, merytorycznie to samo i O(n²)) | 1 | 2026-10-21 |
+| Stan pozostały po wyjściu z pętli nieobsłużony (LC 415: niezerowe `carry`, gdy obie liczby się skończyły → zgubiona najstarsza cyfra); sprawdzić, czy warunek pętli obejmuje cały stan, nie tylko indeksy | 1 | 2026-10-21 |
 
 ---
 
