@@ -6,35 +6,37 @@ https://leetcode.com/problems/backspace-string-compare/
 
 class Solution:
     def backspaceCompare(self, s: str, t: str) -> bool:
-        skip_s = 0
-        skip_t = 0
-        read_s = len(s) - 1
-        read_t = len(t) - 1
-        while read_s >= 0 or read_t >= 0:
-            while read_s >= 0:
-                if s[read_s] == "#":
-                    skip_s += 1
-                elif skip_s > 0:
-                    skip_s -= 1
+        s_reader = len(s) - 1
+        t_reader = len(t) - 1
+        s_skip = 0
+        t_skip = 0
+        while s_reader >= 0 or t_reader >= 0:
+            while s_reader >= 0:
+                if s[s_reader] == "#":
+                    s_skip += 1
+                elif s_skip > 0:
+                    s_skip -= 1
                 else:
                     break
-                read_s -= 1
-            while read_t >= 0:
-                if t[read_t] == "#":
-                    skip_t += 1
-                elif skip_t > 0:
-                    skip_t -= 1
+                s_reader -= 1
+
+            while t_reader >= 0:
+                if t[t_reader] == "#":
+                    t_skip += 1
+                elif t_skip > 0:
+                    t_skip -= 1
                 else:
                     break
-                read_t -= 1
-            if read_s < 0 or read_t < 0:
-                return read_s < 0 and read_t < 0
-            if s[read_s] != t[read_t]:
+                t_reader -= 1
+
+            if t_reader < 0 or s_reader < 0:
+                return s_reader < 0 and t_reader < 0
+            if s[s_reader] != t[t_reader]:
                 return False
-            read_s -= 1
-            read_t -= 1
+            s_reader -= 1
+            t_reader -= 1
         return True
-            
+
 
 
 
