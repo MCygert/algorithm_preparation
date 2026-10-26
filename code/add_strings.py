@@ -12,23 +12,19 @@ Ograniczenia: 1 <= len(num1), len(num2) <= 10^4; same cyfry; brak zer wiodących
 
 class Solution:
     def addStrings(self, num1: str, num2: str) -> str:
-        num1_reader = len(num1) - 1
-        num2_reader = len(num2) - 1
-
+        num1_read = len(num1) - 1
+        num2_read = len(num2) - 1
+        cover = 0
         result = []
-        carry = 0
-        
-        while num1_reader >= 0 or num2_reader >= 0 or carry:
-            first_number = int(num1[num1_reader]) if num1_reader>=0 else 0
-            second_number = int(num2[num2_reader])if num2_reader>=0 else 0
-
-            total = first_number + second_number + carry
+        while num1_read >= 0 or num2_read >= 0 or cover:
+            number_1 = int(num1[num1_read]) if num1_read >= 0 else 0
+            number_2 = int(num2[num2_read]) if num2_read >= 0 else 0
+            total = number_1 + number_2 + cover
             result.append(str(total%10))
-            carry = total // 10
-            num1_reader -= 1
-            num2_reader -= 1
+            cover = total // 10
+            num1_read -= 1
+            num2_read -= 1
         return "".join(result[::-1])
-
 
 
 CASES = [
