@@ -278,3 +278,4 @@ Po domknięciu każdego wzorca piszę tu 3–5 zdań **z pamięci**: kiedy go ro
 ### 1. Tablice + two pointers
 
 Wzorzec latwo ten zauwazyc kiedy jest posortowana tablica albo trzeba znalezc pary lub trojki elementow. Albo kiedy trzeba iterowac pare tablic z przeskakiwaniem. Czesto tez jest uzywany kiedy trzeba przesuwac elementy in place. Tez zdarza sie kiedy jest pare tablic ktore trzeba laczyc albo je porownywac, oraz laczenie tych wszytskich wczesniejszych elementow.
+Zlozonosc tego algorytmu to przewaznie O(n) i O(1) pamieci. Jezeli trzeba posorotwac wczesniej tablice to jest O(n log n)
