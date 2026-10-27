@@ -265,7 +265,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 ## 8. Mock interviews
 
 | Data | Zadanie | Problem solving | Coding | Communication | Główny feedback |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 2026-10-15 | LC 167 Two Sum II [Medium] | 3 | 4 | 3 | Kod i podejście dobre (słownik → dwa wskaźniki, O(n)/O(1), zero błędów). Do poprawy: uzasadnienie poprawności dopiero po dopytaniu (zboczenie w duplikaty), przejście przykładu wartościami zamiast indeksami, krótka lista przypadków testowych. Plus: dobre pytania doprecyzowujące |
 | 2026-10-20 | LC 881 Boats to Save People [Medium] | 3 | 4 | 2 | Podejście (sort + dwa wskaźniki) od razu i poprawne, dobry argument dla gałęzi „za ciężko”; kod czysty, 6/6 ukryte od pierwszego uruchomienia. Do poprawy: podejście opisane w połowie (brak gałęzi „pasuje” do dopytania), trace przykładu dopiero po drugiej prośbie, przy pytaniu „dlaczego to bezpieczne” zgoda z rzekomą krytyką i zmiana na gorsze podejście, uzasadnienie zachłanności nie padło. Plus: trzy sensowne pytania doprecyzowujące, poprawna złożoność pamięciowa sortowania |
 
@@ -277,4 +277,4 @@ Po domknięciu każdego wzorca piszę tu 3–5 zdań **z pamięci**: kiedy go ro
 
 ### 1. Tablice + two pointers
 
-*(do uzupełnienia)*
+Wzorzec latwo ten zauwazyc kiedy jest posortowana tablica albo trzeba znalezc pary lub trojki elementow. Albo kiedy trzeba iterowac pare tablic z przeskakiwaniem. Czesto tez jest uzywany kiedy trzeba przesuwac elementy in place. Tez zdarza sie kiedy jest pare tablic ktore trzeba laczyc albo je porownywac, oraz laczenie tych wszytskich wczesniejszych elementow.
