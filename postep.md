@@ -46,8 +46,11 @@ Jedna sesja = ok. 90 minut.
 
 Wykonaj po kolei, zatrzymaj się na pierwszym trafieniu:
 
-1. **Zaległa powtórka?** Sprawdź sekcję 6. Jeśli jakieś zadanie ma `Następna powtórka` ≤ dzisiaj → przydziel je. Jeśli zaległych jest kilka, weź najstarsze. **Maks. 2 powtórki na sesję**, reszta czeka.
-2. **Słaby punkt?** Jeśli w sekcji 7 błąd o statusie `aktywny` pojawił się ≥ 3 razy → przydziel zadanie celowane w ten błąd, niezależnie od bieżącego wzorca. Wpisy `przepracowany` i `styl` się nie liczą.
+1. **Powtórka-rozgrzewka.** Sprawdź sekcję 6. Jeśli jakieś zadanie ma `Następna powtórka` ≤ dzisiaj → przydziel najstarsze jako rozgrzewkę (maks. 15 min). **Maks. 1 powtórka na sesję**, reszta czeka. Po powtórce **zawsze** przejdź do kroków 2–5 i przydziel nowe zadanie — powtórki nigdy nie blokują nowego materiału.
+   - Powtórka nr 1 = to samo zadanie.
+   - Powtórka nr 2 i 3 = **inne, nowe zadanie z tego samego wzorca** (nie to samo — zapamiętane rozwiązanie nie sprawdza umiejętności). Wpis w sekcji 6 ma postać „Nowe zadanie (powtórka nr N dla LC X)”.
+   - **Szybka ścieżka:** powtórka nr 1 OK bez hinta i w czasie ≤ połowy limitu (medium 15 min, easy 10 min) → zadanie wypada z rotacji.
+2. **Słaby punkt?** Jeśli w sekcji 7 błąd o statusie `aktywny` pojawił się ≥ 3 razy → przydziel zadanie celowane w ten błąd, **wybrane z bieżącego wzorca** (`w trakcie`) — słabe punkty ćwiczę przy nowym materiale, a nie zamiast niego. Zadanie celowane liczy się do licznika wzorca. Wpisy `przepracowany`, `styl` i `komunikacja` się nie liczą. Wyjątek: pierwsze zadanie nowego wzorca to zawsze zadanie pokazowe — krok 2 go nie wyprzedza.
 3. **Bieżący wzorzec niedomknięty?** Znajdź w sekcji 5 pierwszy wzorzec ze statusem `w trakcie`. Jeśli ma < 5 rozwiązanych zadań **lub < 4 bez hinta poziomu 3–4** → przydziel kolejne z tego wzorca, stopniowo trudniejsze.
 4. **Domknięcie wzorca.** Jeśli wzorzec ma ≥ 5 rozwiązanych i ≥ 4 z nich bez hinta poziomu 3–4 → oznacz `opanowany`, ustaw następny wzorzec na `w trakcie` i przydziel jego zadanie pokazowe (easy).
 5. **Nic nie pasuje** → zadanie mixed z losowego `opanowanego` wzorca, ale bez podawania mi, z którego.
@@ -59,6 +62,8 @@ Wykonaj po kolei, zatrzymaj się na pierwszym trafieniu:
 - Jeśli ostatnie 3 zadania skończyły się hintem poziomu 4 → cofnij poziom trudności i daj coś z już opanowanego wzorca. Frustracja > brak postępu.
 - **Zamykanie słabych punktów.** Po zadaniu celowanym każdy błąd, w który celowało, a którego nie popełniłem, dostaje status `przepracowany (data)`. Jeśli przepracowany błąd wróci w dowolnym zadaniu → status wraca na `aktywny`, licznik rośnie dalej od poprzedniej wartości.
 - **Styl (nazewnictwo, formatowanie wg PEP 8).** Takie wpisy mają status `styl` i nie uruchamiają kroku 2. W zwykłych sesjach AI wspomina o nich w review jednym zdaniem, ale nie podbija licznika — często skracam nazwy celowo, żeby było szybciej. Licznik rośnie tylko na mock interview (sekcja 4), bo tam piszę tak jak na prawdziwej rozmowie.
+- **Aktywne są tylko błędy, które psują wynik** — zły indeks, pętla nieskończona, zły wynik, zła złożoność. Tylko one mogą uruchomić krok 2.
+- **Komunikacja (uzasadnienie poprawności, opis podejścia na głos).** Takie wpisy mają status `komunikacja` i nie uruchamiają kroku 2. W zwykłych sesjach AI może dopytać i w review dać pełny argument jednym akapitem, ale nie podbija licznika. Licznik rośnie tylko na mock interview, gdzie komunikacja jest oceniana osobno (sekcja 8).
 
 ---
 
@@ -148,8 +153,8 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | w trakcie | 12 | 5 |
-| 2 | Hashmapa / zbiory | nieruszony | 0 | 0 |
+| 1 | Tablice + two pointers | opanowany | 12 | 5 |
+| 2 | Hashmapa / zbiory | w trakcie | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
 | 5 | Binary search | nieruszony | 0 | 0 |
@@ -172,6 +177,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 Interwały powtórek: **+1 dzień → +7 dni → +30 dni**. Po trzeciej udanej powtórce zadanie wypada z rotacji.
 Jeśli powtórka się nie uda → interwał wraca do +1 dnia.
+Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limit 1 powtórki na sesję — sekcja 3, krok 1.
 
 | Data | Zadanie | Wzorzec | Max hint | Czas | Wynik | Powtórka nr | Następna powtórka |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -246,7 +252,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Zduplikowany kod dla dwóch wejść zamiast funkcji pomocniczej → błąd kopiuj-wklej (druga pętla czyta `s` zamiast `t`) | 1 | 2026-10-14 | aktywny |
 | Martwa gałąź: wewnętrzny `if` sprzeczny z warunkiem zewnętrznym (`if ... and reader_s > 0:` → w środku `if reader_s == 0:`; 2026-10-21: `elif nums2_reader < 0` po `if nums2_reader < 0 or ...`) | 2 | 2026-10-21 | aktywny |
 | W warunku z `and` najpierw odczyt elementu, potem sprawdzenie granic (`while nums[l] == nums[l - 1] and l < r`) — przy innych danych odczyt poza zakresem; granice zawsze pierwsze | 1 | 2026-10-15 | aktywny |
-| Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania (2026-10-20, mock LC 881: brak argumentu, dlaczego parowanie najlżejszego z najcięższym jest bezpieczne — mimo trzech pytań; na pytanie „uzasadnij” odpowiedź „masz rację” i zmiana podejścia na inne; 2026-10-27, powtórka LC 167: „na lewo od right są mniejsze, szukamy mniejszej” — kierunek ruchu zamiast argumentu, że right nie ma już żadnej pary) | 4 | 2026-10-27 | aktywny |
+| Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania (2026-10-20, mock LC 881: brak argumentu, dlaczego parowanie najlżejszego z najcięższym jest bezpieczne — mimo trzech pytań; na pytanie „uzasadnij” odpowiedź „masz rację” i zmiana podejścia na inne; 2026-10-27, powtórka LC 167: „na lewo od right są mniejsze, szukamy mniejszej” — kierunek ruchu zamiast argumentu, że right nie ma już żadnej pary) | 4 | 2026-10-27 | komunikacja |
 | Dwa przypisania do komórek, które mogą być tą samą komórką (`nums[w] = nums[i]; nums[i] = 0` przy `w == i`) — drugie nadpisuje pierwsze; sprawdzić przypadek „ten sam indeks” albo użyć zamiany | 1 | 2026-10-16 | aktywny |
 | Złożoność kroków wykonywanych po kolei liczona jako iloczyn (O(n) pętla + sort → „O(n · n log n)”) zamiast sumy; mnoży się tylko przy zagnieżdżeniu | 1 | 2026-10-16 | aktywny |
 | Wywołanie metody z nawiasami kwadratowymi (`results.append[x]` zamiast `results.append(x)`) — `TypeError: 'builtin_function_or_method' object is not subscriptable`; ~8 min szukania — komunikat wskazuje linię i typ obiektu, warto czytać go od razu | 1 | 2026-10-19 | aktywny |
