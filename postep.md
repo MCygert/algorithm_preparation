@@ -154,7 +154,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
 | 1 | Tablice + two pointers | opanowany | 14 | 7 |
-| 2 | Hashmapa / zbiory | w trakcie | 0 | 0 |
+| 2 | Hashmapa / zbiory | w trakcie | 1 | 1 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
 | 5 | Binary search | nieruszony | 0 | 0 |
@@ -219,6 +219,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-10-27 | LC 75 Sort Colors — powtórka | tablice + two pointers | brak | 3 min (1 min + 2 min poprawki) | OK po własnej poprawce (6/6, 7/7 ukryte, perf n=10^6: 0.07s); 1. wersja powtórzyła błąd z 2026-10-19 (bieżący wskaźnik przesuwany po zamianie z prawym końcem), poprawiona samodzielnie; po poprawce `reader` stoi po zamianie z prawej, idzie po zamianie z lewej; konwencja granic spójna (`right_colors` = ostatni nieobejrzany, `<=`); styl: `left_colors`/`right_colors` nie mówią, co oznaczają | 2 | 2026-11-26 |
 | 2026-10-28 | LC 392 Is Subsequence — nowe zadanie (powtórka nr 2 dla LC 977) | tablice + two pointers | brak | 5 min | OK (6/6, 7/7 ukryte, perf len(t)=10^6: 0.035s) od pierwszego uruchomienia; `return True` w specjalnej gałęzi „dopasowano ostatni znak s” w środku pętli → do tego łatka `if len(s) == 0: return True`; wersja bez łatki (`return s_reader == len(s)` po pętli) podana na prośbę po zaliczeniu; `t_reader += 1` powtórzone w każdej gałęzi | 2 | 2026-11-27 (powtórka nr 3 dla LC 977) |
 | 2026-10-28 | LC 1679 Max Number of K-Sum Pairs (mock interview) | tablice + two pointers | brak | 3 min (kod) | OK (4/4, 7/7 ukryte, perf n=10^5: 0.011s); kod poprawny od pierwszego uruchomienia; sort + dwa wskaźniki, O(n log n) / O(n) przez sort; w opisie warunek stopu „gdy left wskaże to samo pole co right” — poprawione na `left < right` po trace `[1, 4]`; argument „za duże → right nie ma pary nawet z najmniejszym” poprawny; argument dla gałęzi „trafienie” niepełny; walkthrough kodu na przykładzie pominięty; wersja O(n) bez sortowania omówiona w review | 0 | 2026-10-29 |
+| 2026-10-28 | LC 242 Valid Anagram (zadanie pokazowe) | hashmapa / zbiory | brak | 15 min (część na przypomnienie API słownika) | OK (4/4, 7/7 ukryte, perf n=5·10^5: 0.057s) od pierwszego uruchomienia; zliczanie w słowniku: +1 dla `s`, −1 dla `t`, na końcu wszystkie wartości == 0; O(n) czasu, O(1) pamięci (26 liter); uwagi: zbędny `if/else` obok `.get(letter, 0)`, `0 == x`, `.items()` z nieużywanym kluczem, nieużywany `from itertools import count`, brak szybkiego wyjścia przy różnych długościach | 0 | 2026-10-29 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
