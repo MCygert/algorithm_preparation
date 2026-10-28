@@ -154,7 +154,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
 | 1 | Tablice + two pointers | opanowany | 14 | 7 |
-| 2 | Hashmapa / zbiory | w trakcie | 1 | 1 |
+| 2 | Hashmapa / zbiory | w trakcie | 2 | 2 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
 | 5 | Binary search | nieruszony | 0 | 0 |
@@ -220,6 +220,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-10-28 | LC 392 Is Subsequence — nowe zadanie (powtórka nr 2 dla LC 977) | tablice + two pointers | brak | 5 min | OK (6/6, 7/7 ukryte, perf len(t)=10^6: 0.035s) od pierwszego uruchomienia; `return True` w specjalnej gałęzi „dopasowano ostatni znak s” w środku pętli → do tego łatka `if len(s) == 0: return True`; wersja bez łatki (`return s_reader == len(s)` po pętli) podana na prośbę po zaliczeniu; `t_reader += 1` powtórzone w każdej gałęzi | 2 | 2026-11-27 (powtórka nr 3 dla LC 977) |
 | 2026-10-28 | LC 1679 Max Number of K-Sum Pairs (mock interview) | tablice + two pointers | brak | 3 min (kod) | OK (4/4, 7/7 ukryte, perf n=10^5: 0.011s); kod poprawny od pierwszego uruchomienia; sort + dwa wskaźniki, O(n log n) / O(n) przez sort; w opisie warunek stopu „gdy left wskaże to samo pole co right” — poprawione na `left < right` po trace `[1, 4]`; argument „za duże → right nie ma pary nawet z najmniejszym” poprawny; argument dla gałęzi „trafienie” niepełny; walkthrough kodu na przykładzie pominięty; wersja O(n) bez sortowania omówiona w review | 0 | 2026-10-29 |
 | 2026-10-28 | LC 242 Valid Anagram (zadanie pokazowe) | hashmapa / zbiory | brak | 15 min (część na przypomnienie API słownika) | OK (4/4, 7/7 ukryte, perf n=5·10^5: 0.057s) od pierwszego uruchomienia; zliczanie w słowniku: +1 dla `s`, −1 dla `t`, na końcu wszystkie wartości == 0; O(n) czasu, O(1) pamięci (26 liter); uwagi: zbędny `if/else` obok `.get(letter, 0)`, `0 == x`, `.items()` z nieużywanym kluczem, nieużywany `from itertools import count`, brak szybkiego wyjścia przy różnych długościach | 0 | 2026-10-29 |
+| 2026-10-28 | LC 350 Intersection of Two Arrays II (celowane: usuwanie/wstawianie w środku listy → O(n²)) | hashmapa / zbiory | brak | 18 min | OK (5/5, 7/7 ukryte, perf n=2·10^5: 0.022s) od pierwszego uruchomienia; cel zaliczony — licznik w słowniku zmniejszany w O(1) zamiast `remove` z listy; O(n + m) czasu, O(n) pamięci (słownik z krótszej tablicy → O(min(n, m)) omówione w review); uwagi: `nums` dla pojedynczej liczby, `number_keeper`, `.get(x, 0) - 1` zamiast `-= 1` przy istniejącym kluczu; follow-upy (posortowane → dwa wskaźniki, `nums2` na dysku) omówione | 0 | 2026-10-29 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -247,7 +248,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | `while left <= right` tam, gdzie wskaźniki muszą wskazywać różne elementy — ten sam element użyty dwa razy | 1 | 2026-10-07 | aktywny |
 | `continue` na końcu ciała pętli zamiast na początku — pominięcie niczego nie pomija (2026-10-16: `else: continue` jako ostatnia instrukcja pętli) | 2 | 2026-10-16 | aktywny |
 | Wewnętrzny wskaźnik startuje od `i` zamiast `i + 1` — ten sam element użyty dwa razy w trójce | 2 | 2026-10-08 | aktywny |
-| Usuwanie/wstawianie w środku listy (`pop(i)`, `insert(0, x)`, „przesuń wszystko w lewo”) w pętli — każda operacja O(n), całość O(n²); zamiast tego swap/nadpisanie O(1) (2026-10-14: kasowanie znaków przez sklejanie wycinków napisu) | 3 | 2026-10-14 | aktywny |
+| Usuwanie/wstawianie w środku listy (`pop(i)`, `insert(0, x)`, „przesuń wszystko w lewo”) w pętli — każda operacja O(n), całość O(n²); zamiast tego swap/nadpisanie O(1) (2026-10-14: kasowanie znaków przez sklejanie wycinków napisu) | 3 | 2026-10-14 | przepracowany (2026-10-28, LC 350) |
 | Wskaźnik przesuwany zawsze (albo nigdy), bez rozróżnienia, czy element pod nim jest już obejrzany (po swapie z lewej vs. z prawej) (2026-10-19: Sort Colors — `comparator += 1` po każdej gałęzi; poprawione samodzielnie po teście ukrytym; 2026-10-27: Sort Colors — ten sam błąd w 1. wersji, poprawiony samodzielnie w 2 min) | 3 | 2026-10-27 | aktywny |
 | Pętla po indeksie z warunkiem `> 0` zamiast `>= 0` — element pod indeksem 0 nigdy nie jest obsłużony (2026-10-14: `reader_1 > 0` w warunku odczytu z nums1; 2026-10-15: `while read_s > 0` w LC 844; 2026-10-16: zbędne `if i > 0` w Move Zeroes — „na wszelki wypadek” przy pętli, która nie czyta `i - 1`; 2026-10-21: `nums1_reader > 0` w Merge Sorted Array — trzeci raz w tym zadaniu) | 5 | 2026-10-21 | przepracowany (2026-10-21, LC 415) |
 | `if a < b` / `elif a > b` bez przypadku równości — przy remisie żadna gałąź się nie wykonuje, a wskaźnik zapisu i tak się przesuwa | 1 | 2026-10-13 | aktywny |
