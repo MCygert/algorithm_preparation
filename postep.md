@@ -153,7 +153,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | opanowany | 13 | 6 |
+| 1 | Tablice + two pointers | opanowany | 14 | 7 |
 | 2 | Hashmapa / zbiory | w trakcie | 0 | 0 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -218,6 +218,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-10-27 | LC 167 Two Sum II — powtórka | tablice + two pointers | brak | 1 min | OK (4/4, 6/6 ukryte, perf n=10^5: 0.003s); dwa wskaźniki od pierwszego uruchomienia, trafienie w pierwszej gałęzi, spacje wokół `+` poprawione; uzasadnienie poprawności nadal niepełne („na lewo od right są mniejsze, szukamy mniejszej do pary z najmniejszą” — kierunek ruchu, bez „najmniejszy kandydat już za duży → right nie ma pary”) | 2 | 2026-11-26 |
 | 2026-10-27 | LC 75 Sort Colors — powtórka | tablice + two pointers | brak | 3 min (1 min + 2 min poprawki) | OK po własnej poprawce (6/6, 7/7 ukryte, perf n=10^6: 0.07s); 1. wersja powtórzyła błąd z 2026-10-19 (bieżący wskaźnik przesuwany po zamianie z prawym końcem), poprawiona samodzielnie; po poprawce `reader` stoi po zamianie z prawej, idzie po zamianie z lewej; konwencja granic spójna (`right_colors` = ostatni nieobejrzany, `<=`); styl: `left_colors`/`right_colors` nie mówią, co oznaczają | 2 | 2026-11-26 |
 | 2026-10-28 | LC 392 Is Subsequence — nowe zadanie (powtórka nr 2 dla LC 977) | tablice + two pointers | brak | 5 min | OK (6/6, 7/7 ukryte, perf len(t)=10^6: 0.035s) od pierwszego uruchomienia; `return True` w specjalnej gałęzi „dopasowano ostatni znak s” w środku pętli → do tego łatka `if len(s) == 0: return True`; wersja bez łatki (`return s_reader == len(s)` po pętli) podana na prośbę po zaliczeniu; `t_reader += 1` powtórzone w każdej gałęzi | 2 | 2026-11-27 (powtórka nr 3 dla LC 977) |
+| 2026-10-28 | LC 1679 Max Number of K-Sum Pairs (mock interview) | tablice + two pointers | brak | 3 min (kod) | OK (4/4, 7/7 ukryte, perf n=10^5: 0.011s); kod poprawny od pierwszego uruchomienia; sort + dwa wskaźniki, O(n log n) / O(n) przez sort; w opisie warunek stopu „gdy left wskaże to samo pole co right” — poprawione na `left < right` po trace `[1, 4]`; argument „za duże → right nie ma pary nawet z najmniejszym” poprawny; argument dla gałęzi „trafienie” niepełny; walkthrough kodu na przykładzie pominięty; wersja O(n) bez sortowania omówiona w review | 0 | 2026-10-29 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -231,7 +232,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Błąd | Ile razy | Ostatnio | Status |
 | --- | --- | --- | --- |
 | Rozwiązuję zadanie two-pointers bez użycia two pointers (dodatkowa pamięć O(n) tam, gdzie wystarczy O(1)) | 1 | 2026-09-18 | aktywny |
-| Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się | 2 | 2026-10-06 | aktywny |
+| Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się (2026-10-28, mock LC 1679: „pętla kończy się, gdy left wskaże to samo pole co right”, przy przesuwaniu obu wskaźników naraz; poprawione samodzielnie po prośbie o trace `[1, 4]`, przed kodem) | 3 | 2026-10-28 | aktywny |
 | Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji (Sort Colors: `zero_end_index` wyłączny, `two_start_index` = ostatni nieobejrzany → `<` zamiast `<=`, element pominięty) | 2 | 2026-10-11 | aktywny |
 | W zadaniach typu „pole między dwoma punktami" liczy iloczyn samych wartości zamiast min(wartość) * odległość (szerokość) między indeksami | 1 | 2026-09-22 | aktywny |
 | Priorytet operatorów: pisze `a * b - c` zamiast `a * (b - c)` przy łączeniu mnożenia z odejmowaniem — brakujący nawias, wyłapane przez test widoczny | 1 | 2026-09-23 | aktywny |
@@ -254,7 +255,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Zduplikowany kod dla dwóch wejść zamiast funkcji pomocniczej → błąd kopiuj-wklej (druga pętla czyta `s` zamiast `t`) | 1 | 2026-10-14 | aktywny |
 | Martwa gałąź: wewnętrzny `if` sprzeczny z warunkiem zewnętrznym (`if ... and reader_s > 0:` → w środku `if reader_s == 0:`; 2026-10-21: `elif nums2_reader < 0` po `if nums2_reader < 0 or ...`) | 2 | 2026-10-21 | aktywny |
 | W warunku z `and` najpierw odczyt elementu, potem sprawdzenie granic (`while nums[l] == nums[l - 1] and l < r`) — przy innych danych odczyt poza zakresem; granice zawsze pierwsze | 1 | 2026-10-15 | aktywny |
-| Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania (2026-10-20, mock LC 881: brak argumentu, dlaczego parowanie najlżejszego z najcięższym jest bezpieczne — mimo trzech pytań; na pytanie „uzasadnij” odpowiedź „masz rację” i zmiana podejścia na inne; 2026-10-27, powtórka LC 167: „na lewo od right są mniejsze, szukamy mniejszej” — kierunek ruchu zamiast argumentu, że right nie ma już żadnej pary) | 4 | 2026-10-27 | komunikacja |
+| Uzasadnienie poprawności zastępowane opisem mechaniki (kierunek zmiany sumy, brak wyjścia poza zakres) zamiast argumentu, dlaczego odrzucony element nie może należeć do rozwiązania (2026-10-20, mock LC 881: brak argumentu, dlaczego parowanie najlżejszego z najcięższym jest bezpieczne — mimo trzech pytań; na pytanie „uzasadnij” odpowiedź „masz rację” i zmiana podejścia na inne; 2026-10-27, powtórka LC 167: „na lewo od right są mniejsze, szukamy mniejszej” — kierunek ruchu zamiast argumentu, że right nie ma już żadnej pary; 2026-10-28, mock LC 1679: argument dla „za duże” tym razem poprawny po jednym pytaniu, ale dla „trafienie → paruj od razu” tylko „nie ma sensu trzymać najmniejszej” — bez „partner najmniejszej musi mieć wartość k − a, więc każdy jest wymienny”) | 5 | 2026-10-28 | komunikacja |
 | Dwa przypisania do komórek, które mogą być tą samą komórką (`nums[w] = nums[i]; nums[i] = 0` przy `w == i`) — drugie nadpisuje pierwsze; sprawdzić przypadek „ten sam indeks” albo użyć zamiany | 1 | 2026-10-16 | aktywny |
 | Złożoność kroków wykonywanych po kolei liczona jako iloczyn (O(n) pętla + sort → „O(n · n log n)”) zamiast sumy; mnoży się tylko przy zagnieżdżeniu | 1 | 2026-10-16 | aktywny |
 | Wywołanie metody z nawiasami kwadratowymi (`results.append[x]` zamiast `results.append(x)`) — `TypeError: 'builtin_function_or_method' object is not subscriptable`; ~8 min szukania — komunikat wskazuje linię i typ obiektu, warto czytać go od razu | 1 | 2026-10-19 | aktywny |
@@ -269,6 +270,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | --- | --- | --- | --- | --- | --- |
 | 2026-10-15 | LC 167 Two Sum II [Medium] | 3 | 4 | 3 | Kod i podejście dobre (słownik → dwa wskaźniki, O(n)/O(1), zero błędów). Do poprawy: uzasadnienie poprawności dopiero po dopytaniu (zboczenie w duplikaty), przejście przykładu wartościami zamiast indeksami, krótka lista przypadków testowych. Plus: dobre pytania doprecyzowujące |
 | 2026-10-20 | LC 881 Boats to Save People [Medium] | 3 | 4 | 2 | Podejście (sort + dwa wskaźniki) od razu i poprawne, dobry argument dla gałęzi „za ciężko”; kod czysty, 6/6 ukryte od pierwszego uruchomienia. Do poprawy: podejście opisane w połowie (brak gałęzi „pasuje” do dopytania), trace przykładu dopiero po drugiej prośbie, przy pytaniu „dlaczego to bezpieczne” zgoda z rzekomą krytyką i zmiana na gorsze podejście, uzasadnienie zachłanności nie padło. Plus: trzy sensowne pytania doprecyzowujące, poprawna złożoność pamięciowa sortowania |
+| 2026-10-28 | LC 1679 Max Number of K-Sum Pairs [Medium] | 3 | 4 | 3 | Dwa trafne pytania doprecyzowujące (posortowana? in place?), podejście i złożoność przed kodem, argument dla gałęzi „za duże” poprawny po pierwszym pytaniu — wyraźna poprawa względem 2026-10-20. Kod czysty, 7/7 ukryte od pierwszego uruchomienia. Do poprawy: opis bez gałęzi „trafienie” i warunku stopu do dopytania, stop „gdy left == right” (złapany własnym trace), argument dla „trafienie” niepełny, brak walkthrough kodu na przykładzie, nie rozważona wersja O(n) bez sortowania |
 
 ---
 
