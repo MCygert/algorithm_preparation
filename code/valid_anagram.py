@@ -4,8 +4,6 @@ https://leetcode.com/problems/valid-anagram/
 """
 
 
-from itertools import count
-
 
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
