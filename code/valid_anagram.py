@@ -7,19 +7,19 @@ https://leetcode.com/problems/valid-anagram/
 
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        count_letters = {}
+        cache = {}
+        if len(s) != len(t):
+            return False
         for letter in s:
-            if 0 == count_letters.get(letter, 0):
-                count_letters[letter] = 1
-            else:
-                count_letters[letter] = count_letters.get(letter) + 1
-
+            cache[letter] = cache.get(letter, 0) + 1
         for letter in t:
-            count_letters[letter] =count_letters.get(letter, 0) - 1
-        for _ , value in count_letters.items():
-            if value != 0:
+            cache[letter] = cache.get(letter, 0) - 1
+        for count in cache.values():
+            if count != 0:
                 return False
         return True
+
+
             
 
 
