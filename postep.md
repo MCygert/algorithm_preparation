@@ -154,7 +154,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
 | 1 | Tablice + two pointers | opanowany | 14 | 7 |
-| 2 | Hashmapa / zbiory | w trakcie | 2 | 2 |
+| 2 | Hashmapa / zbiory | w trakcie | 3 | 3 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
 | 5 | Binary search | nieruszony | 0 | 0 |
@@ -222,6 +222,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-10-28 | LC 242 Valid Anagram (zadanie pokazowe) | hashmapa / zbiory | brak | 15 min (część na przypomnienie API słownika) | OK (4/4, 7/7 ukryte, perf n=5·10^5: 0.057s) od pierwszego uruchomienia; zliczanie w słowniku: +1 dla `s`, −1 dla `t`, na końcu wszystkie wartości == 0; O(n) czasu, O(1) pamięci (26 liter); uwagi: zbędny `if/else` obok `.get(letter, 0)`, `0 == x`, `.items()` z nieużywanym kluczem, nieużywany `from itertools import count`, brak szybkiego wyjścia przy różnych długościach | 0 | 2026-10-29 |
 | 2026-10-28 | LC 350 Intersection of Two Arrays II (celowane: usuwanie/wstawianie w środku listy → O(n²)) | hashmapa / zbiory | brak | 18 min | OK (5/5, 7/7 ukryte, perf n=2·10^5: 0.022s) od pierwszego uruchomienia; cel zaliczony — licznik w słowniku zmniejszany w O(1) zamiast `remove` z listy; O(n + m) czasu, O(n) pamięci (słownik z krótszej tablicy → O(min(n, m)) omówione w review); uwagi: `nums` dla pojedynczej liczby, `number_keeper`, `.get(x, 0) - 1` zamiast `-= 1` przy istniejącym kluczu; follow-upy (posortowane → dwa wskaźniki, `nums2` na dysku) omówione | 0 | 2026-10-29 |
 | 2026-10-29 | LC 1679 Max Number of K-Sum Pairs — powtórka | tablice + two pointers | brak | 2 min | OK (4/4, 7/7 ukryte, perf n=10^5: 0.011s) od pierwszego uruchomienia; kod jak na mocku: sort + dwa wskaźniki, `while left < right` od razu (bez „left == right” z mocka), przy trafieniu przesunięte oba wskaźniki; O(n log n) / O(n) przez sort; drobiazg: `sort()` modyfikuje wejście | 1 | wypada z rotacji (szybka ścieżka, 2026-10-29) |
+| 2026-10-29 | LC 202 Happy Number (celowane: warunek stopu → pętla nieskończona) | hashmapa / zbiory | 1 | 35 min (limit 20) | OK (3/3, 7/7 ukryte, perf n ∈ [1, 2·10^5]: 1.45s); cel NIEZALICZONY — 1. wersja: `while cache.get(n, 0) == 0`, gdzie `n` nigdy się nie zmienia (aktualizowany był `first_number`), a do tego oczekiwanie, że wróci liczba startowa (2), choć cykl jej nie zawiera → pętla nieskończona; po hincie 1 poprawka sama; wersja końcowa: słownik z licznikiem odwiedzin, wpis po obliczeniu następnika, sprawdzenie przed → próg `< 2` (cykl obchodzony drugi raz) zamiast zbioru i sprawdzenia „już widziane” przed dodaniem; uwagi: `cache` (to nie cache), `first_number` dla bieżącej liczby, `multiplied_number`/`sum_digits` dla sumy kwadratów, `nums` dla jednej liczby; wersja O(1) pamięci (wolny/szybki wskaźnik) omówiona w review | 0 | 2026-10-30 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -235,7 +236,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Błąd | Ile razy | Ostatnio | Status |
 | --- | --- | --- | --- |
 | Rozwiązuję zadanie two-pointers bez użycia two pointers (dodatkowa pamięć O(n) tam, gdzie wystarczy O(1)) | 1 | 2026-09-18 | aktywny |
-| Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się (2026-10-28, mock LC 1679: „pętla kończy się, gdy left wskaże to samo pole co right”, przy przesuwaniu obu wskaźników naraz; poprawione samodzielnie po prośbie o trace `[1, 4]`, przed kodem) | 3 | 2026-10-28 | aktywny |
+| Warunek stopu pętli oparty na równości (`left != right`) zamiast na relacji (`left < right`) — wskaźniki mijają się i pętla nie kończy się (2026-10-28, mock LC 1679: „pętla kończy się, gdy left wskaże to samo pole co right”, przy przesuwaniu obu wskaźników naraz; poprawione samodzielnie po prośbie o trace `[1, 4]`, przed kodem; 2026-10-29, LC 202 (celowane): warunek stopu czekał, aż wróci liczba startowa — w cyklu, który jej nie zawiera, nigdy nie wraca; stop musi być „cokolwiek się powtórzyło”, a nie „wróciła konkretna wartość”) | 4 | 2026-10-29 | aktywny |
 | Mieszanie konwencji `right` = ostatni indeks vs. pozycja za końcem w obrębie jednej funkcji (Sort Colors: `zero_end_index` wyłączny, `two_start_index` = ostatni nieobejrzany → `<` zamiast `<=`, element pominięty) | 2 | 2026-10-11 | aktywny |
 | W zadaniach typu „pole między dwoma punktami" liczy iloczyn samych wartości zamiast min(wartość) * odległość (szerokość) między indeksami | 1 | 2026-09-22 | aktywny |
 | Priorytet operatorów: pisze `a * b - c` zamiast `a * (b - c)` przy łączeniu mnożenia z odejmowaniem — brakujący nawias, wyłapane przez test widoczny | 1 | 2026-09-23 | aktywny |
@@ -264,6 +265,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Wywołanie metody z nawiasami kwadratowymi (`results.append[x]` zamiast `results.append(x)`) — `TypeError: 'builtin_function_or_method' object is not subscriptable`; ~8 min szukania — komunikat wskazuje linię i typ obiektu, warto czytać go od razu | 1 | 2026-10-19 | aktywny |
 | Obejście ograniczenia z treści zamiast zrozumienia jego celu (LC 415: zakaz `int(num1)` → ręczna zamiana całego napisu na int; formalnie zgodne, merytorycznie to samo i O(n²)) | 1 | 2026-10-21 | aktywny |
 | Stan pozostały po wyjściu z pętli nieobsłużony (LC 415: niezerowe `carry`, gdy obie liczby się skończyły → zgubiona najstarsza cyfra); sprawdzić, czy warunek pętli obejmuje cały stan, nie tylko indeksy | 1 | 2026-10-21 | aktywny |
+| Warunek `while` sprawdza zmienną, której ciało pętli nie zmienia (LC 202: `while cache.get(n, 0) == 0`, a w pętli aktualizowany `first_number`) → warunek stały, pętla nieskończona albo nie rusza; po napisaniu pętli sprawdzić, czy każda zmienna z warunku jest zmieniana w ciele | 1 | 2026-10-29 | aktywny |
 
 ---
 
