@@ -16,7 +16,7 @@ class Solution:
         nums.sort()
         left = 0
         right = len(nums) - 1
-        result = 0 
+        result = 0
         while left < right:
             total = nums[left] + nums[right]
             if total == k:
@@ -28,6 +28,8 @@ class Solution:
             else:
                 left += 1
         return result
+
+
 
 
 
