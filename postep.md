@@ -154,8 +154,8 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
 | 1 | Tablice + two pointers | opanowany | 14 | 7 |
-| 2 | Hashmapa / zbiory | w trakcie | 5 | 4 |
-| 3 | Sliding window | nieruszony | 0 | 0 |
+| 2 | Hashmapa / zbiory | opanowany | 5 | 4 |
+| 3 | Sliding window | w trakcie | 1 | 1 |
 | 4 | Stack | nieruszony | 0 | 0 |
 | 5 | Binary search | nieruszony | 0 | 0 |
 | 6 | Linked list | nieruszony | 0 | 0 |
@@ -228,6 +228,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-10-30 | LC 350 Intersection of Two Arrays II — powtórka | hashmapa / zbiory | brak | 8 min | OK (5/5, 7/7 ukryte, perf n=2·10^5: 0.029s) od pierwszego uruchomienia; kod znak w znak jak 2026-10-28 — licznik w słowniku, O(n + m) / O(n); uwagi stylu z 2026-10-28 niewprowadzone (`nums` dla jednej liczby, `number_keeper`, `.get(x, 0) - 1` zamiast `-= 1`) | 1 | wypada z rotacji (szybka ścieżka, 2026-10-30) |
 | 2026-10-30 | LC 49 Group Anagrams | hashmapa / zbiory | brak | 18 min | OK (4/4, 7/7 ukryte, perf n=10^4: 0.026s) od pierwszego uruchomienia; słownik: klucz = posortowane litery sklejone `''.join(sorted(word))`, `setdefault(key, []).append(word)`; O(n · k log k) / O(n · k); dwa pytania o API w trakcie (idiom „lista jako wartość w słowniku”, `TypeError: unhashable type: 'list'` — `sorted()` zwraca listę); uwagi: druga pętla kopiująca grupy zamiast `list(d.values())`, `sorted_word` dla klucza, `values` dla jednej grupy, brak spacji po `=`; klucz z krotki 26 liczników (O(n · k)) omówiony w review | 0 | 2026-10-31 |
 | 2026-10-30 | LC 202 Happy Number — powtórka | hashmapa / zbiory | brak | ~10 min (dokładnie nieznane) | OK (3/3, 7/7 ukryte, perf n ∈ [1, 2·10^5]: 2.58s) od pierwszego uruchomienia; pętla kończy się poprawnie, zmienna z warunku zmieniana w ciele (`n` przepinane świadomie — int niemutowalny, pytanie o modyfikację wejścia ma sens dla list); nadal słownik z licznikiem i próg `<= 2` zamiast zbioru i „już widziane” → cykl obchodzony 3×, perf gorszy niż 2026-10-29 (1.45s); uwagi: `n: str` w funkcji pomocniczej, `all_numbers_to_power`, zbędna lista w `sum(...)`; czas na granicy szybkiej ścieżki — zostaje w rotacji na prośbę | 1 | 2026-11-06 (powtórka nr 2 dla LC 202) |
+| 2026-10-30 | LC 643 Maximum Average Subarray I (zadanie pokazowe) | sliding window | 2 | 40 min (limit 20) | OK po poprawce po teście ukrytym (5/5, 7/7 ukryte, perf n=10^5, k=5·10^4: 0.007s); najpierw brute force, złożoność oszacowana jako O(n/k) (liczba okien to n − k + 1, łącznie (n − k + 1) · k) — doliczone z pomocą; po hincie 1 (czym różnią się sąsiednie okna) wzór `abs(wypadający − wchodzący) + total` — poprawiony na „− wypadający + wchodzący” po kontrprzykładzie, przed kodem; złożoność O(n) / O(1) podana samodzielnie; 1. wersja 6/7 ukryte (zły wynik w perf): jedna zmienna `biggest_total` jako suma bieżącego okna i maksimum naraz → suma okna gubiona, gdy nowe okno gorsze; próba naprawy przez indeksy (`1 if 0 else k - 1` — zawsze `k - 1`); po hincie 2 (dwie zmienne) poprawka; wersja końcowa po review: jeden indeks `for end in range(k, len(nums))`, `nums[end - k]` jako wypadający, `max()`; pytanie o API: suma pierwszych k bez wycinka (generator); styl: `begginig_of_slice`, `previous_window` dla sumy, `biggest_total/k` bez spacji | 0 | 2026-10-31 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -272,6 +273,8 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Stan pozostały po wyjściu z pętli nieobsłużony (LC 415: niezerowe `carry`, gdy obie liczby się skończyły → zgubiona najstarsza cyfra); sprawdzić, czy warunek pętli obejmuje cały stan, nie tylko indeksy | 1 | 2026-10-21 | aktywny |
 | Warunek `while` sprawdza zmienną, której ciało pętli nie zmienia (LC 202: `while cache.get(n, 0) == 0`, a w pętli aktualizowany `first_number`) → warunek stały, pętla nieskończona albo nie rusza; po napisaniu pętli sprawdzić, czy każda zmienna z warunku jest zmieniana w ciele | 1 | 2026-10-29 | aktywny |
 | Lista użyta jako klucz słownika (`d[sorted(word)]` — `sorted()` zwraca listę, nawet dla napisu) → `TypeError: unhashable type: 'list'`; kluczem musi być typ niemutowalny (`str`, `tuple`) | 1 | 2026-10-30 | aktywny |
+| Jedna zmienna jako stan bieżący i najlepszy wynik naraz (LC 643: `biggest_total` jako suma bieżącego okna i maksimum — gdy nowe okno gorsze, suma okna przepada i kolejne okna liczone od złej bazy); stan, który przenosi się między iteracjami, i odpowiedź trzymać w osobnych zmiennych | 1 | 2026-10-30 | aktywny |
+| Zła liczba fragmentów przy szacowaniu złożoności (LC 643: okna długości k policzone jak rozłączne — `n / k` — zamiast `n − k + 1` nakładających się); przed szacowaniem wypisać starty na małym przykładzie | 1 | 2026-10-30 | aktywny |
 
 ---
 
