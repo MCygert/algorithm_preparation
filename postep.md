@@ -28,6 +28,7 @@ Jedna sesja = ok. 90 minut.
 
 1. **Wybór** — AI wybiera zadanie wg sekcji 3. Podaje tylko: nazwę, link, poziom, **szkielet kodu wg sekcji 3b**. Nic więcej.
 2. **Samotna walka** — timer 30 min (easy: 20 min). Bez AI, bez Google, bez czytania hintów na LeetCode.
+   - **Zasada 15 minut:** jeśli przez 15 min stoję w jednym miejscu (brak pomysłu albo ten sam błąd bez postępu) → proszę o hint 1, nie czekam do końca timera. Hint 1–2 nie wpływa na licznik „bez hinta 3–4”, więc nic nie kosztuje, a utknięcie dłużej rzadko czegoś uczy.
 3. **Hint ladder** — jeśli utknąłem, proszę o podpowiedź po kolei:
    - *poziom 1* — jakie pytanie powinienem sobie zadać
    - *poziom 2* — jaka struktura danych / jaka klasa podejścia
@@ -53,10 +54,12 @@ Wykonaj po kolei, zatrzymaj się na pierwszym trafieniu:
 2. **Słaby punkt?** Jeśli w sekcji 7 błąd o statusie `aktywny` pojawił się ≥ 3 razy → przydziel zadanie celowane w ten błąd, **wybrane z bieżącego wzorca** (`w trakcie`) — słabe punkty ćwiczę przy nowym materiale, a nie zamiast niego. Zadanie celowane liczy się do licznika wzorca. Wpisy `przepracowany`, `styl` i `komunikacja` się nie liczą. Wyjątek: pierwsze zadanie nowego wzorca to zawsze zadanie pokazowe — krok 2 go nie wyprzedza.
 3. **Bieżący wzorzec niedomknięty?** Znajdź w sekcji 5 pierwszy wzorzec ze statusem `w trakcie`. Jeśli ma < 5 rozwiązanych zadań **lub < 4 bez hinta poziomu 3–4** → przydziel kolejne z tego wzorca, stopniowo trudniejsze.
 4. **Domknięcie wzorca.** Jeśli wzorzec ma ≥ 5 rozwiązanych i ≥ 4 z nich bez hinta poziomu 3–4 → oznacz `opanowany`, ustaw następny wzorzec na `w trakcie` i przydziel jego zadanie pokazowe (easy).
+   - **Teoria przed nową strukturą danych.** Jeśli nowy wzorzec wprowadza strukturę albo technikę, której jeszcze nie używałem (linked list, drzewo binarne, graf, heap, trie, rekurencja) → przed zadaniem pokazowym AI daje 20–30 min teorii o **samej strukturze**: czym jest, jak ją zapisać w Pythonie (klasa węzła, lista sąsiedztwa, `heapq` itd.), podstawowe operacje i ich złożoność, plus 2–3 krótkie ćwiczenia mechaniczne (np. zbuduj listę z tablicy, wypisz węzły). Bez algorytmów wzorca — te poznaję w zadaniu pokazowym.
 5. **Nic nie pasuje** → zadanie mixed z losowego `opanowanego` wzorca, ale bez podawania mi, z którego.
 
 **Dodatkowe reguły:**
 
+- **Sesja idiomów Pythona (jednorazowa).** Ok. 60 min ćwiczeń na narzędzia, nie na zadania: `dict.get` / `setdefault`, `defaultdict`, `Counter`, `deque`, `heapq`, `sorted(key=...)`, `enumerate`, `zip`, generatory w `sum()` / `max()`. AI przygotowuje plik w `code/` z krótkimi ćwiczeniami i testami. Robię ją, kiedy poproszę, najpóźniej przed zadaniem pokazowym wzorca 4. Nie liczy się do licznika sesji (mock co 4. sesja) ani do żadnego wzorca. Status: **do zrobienia**.
 - Nigdy nie mów mi, jakiego wzorca dotyczy nowe zadanie (poza zadaniem pokazowym otwierającym wzorzec). Rozpoznanie wzorca to połowa rozmowy rekrutacyjnej.
 - Co 4. sesja → zamiast normalnego zadania: **mock interview** (sekcja 4).
 - Jeśli ostatnie 3 zadania skończyły się hintem poziomu 4 → cofnij poziom trudności i daj coś z już opanowanego wzorca. Frustracja > brak postępu.
