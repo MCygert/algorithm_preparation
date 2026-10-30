@@ -7,25 +7,18 @@ from typing import List
 
 class Solution:
     def longestConsecutive(self, nums: List[int]) -> int:
-        set_of_numbers = set(nums)
-        lowest_numbers = []
+        nums_without_duplicates = set(nums)
         longest_sequence = 0
-        for number in set_of_numbers:
-            if (number - 1) in set_of_numbers:
-                continue
-            else:
-                lowest_numbers.append(number)
-        for number in lowest_numbers:
-            temporary_sequence = 1
-            temporary_lowest = number
-            while (temporary_lowest + 1) in set_of_numbers:
-                temporary_lowest += 1
-                temporary_sequence += 1
-            if temporary_sequence > longest_sequence:
-                longest_sequence = temporary_sequence
+        for num in nums_without_duplicates:
+            if (num - 1) not in nums_without_duplicates:
+                temp_sequence = 1
+                lowest_number = num
+                while (lowest_number + 1) in nums_without_duplicates:
+                    lowest_number += 1 
+                    temp_sequence += 1
+                longest_sequence = max(longest_sequence, temp_sequence)
         return longest_sequence
 
-        
 
 
 CASES = [
