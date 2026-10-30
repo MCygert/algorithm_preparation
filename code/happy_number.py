@@ -6,24 +6,17 @@ https://leetcode.com/problems/happy-number/
 
 class Solution:
     def isHappy(self, n: int) -> bool:
-        cache = {}
-        first_number = n
-        while cache.get(first_number, 0) < 2:
-            multiplied_number = self.sum_digits(first_number)
-            if multiplied_number == 1:
+        number_count = {}
+        while number_count.get(n, 0) <= 2:
+            n = self.sum_all_digits(str(n))
+            if n == 1:
                 return True
-            first_number = multiplied_number
-            cache[multiplied_number] = cache.get(multiplied_number, 0) + 1
+            number_count[n] = number_count.get(n, 0) + 1
         return False
 
-    def sum_digits(self, nums: int) -> int:
-        digit_list = str(nums)
-        total = 0
-        for number in digit_list:
-            total += int(number) ** 2
-
-        return total 
-
+    def sum_all_digits(self, n: str) -> int:
+        all_numbers_to_power = [int(number)**2 for number in n]
+        return sum(all_numbers_to_power)
 
 
 CASES = [
