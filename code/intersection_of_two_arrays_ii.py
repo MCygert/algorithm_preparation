@@ -18,8 +18,6 @@ class Solution:
         return result
 
 
-
-
 # Kolejność wyniku nie ma znaczenia — porównujemy posortowane listy.
 CASES = [
     # (args, expected)
