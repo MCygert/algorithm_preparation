@@ -59,7 +59,7 @@ Wykonaj po kolei, zatrzymaj się na pierwszym trafieniu:
 
 **Dodatkowe reguły:**
 
-- **Sesja idiomów Pythona (jednorazowa).** Ok. 60 min ćwiczeń na narzędzia, nie na zadania: `dict.get` / `setdefault`, `defaultdict`, `Counter`, `deque`, `heapq`, `sorted(key=...)`, `enumerate`, `zip`, generatory w `sum()` / `max()`. AI przygotowuje plik w `code/` z krótkimi ćwiczeniami i testami. Robię ją, kiedy poproszę, najpóźniej przed zadaniem pokazowym wzorca 4. Nie liczy się do licznika sesji (mock co 4. sesja) ani do żadnego wzorca. Status: **do zrobienia**.
+- **Sesja idiomów Pythona (jednorazowa).** Ok. 60 min ćwiczeń na narzędzia, nie na zadania: `dict.get` / `setdefault`, `defaultdict`, `Counter`, `deque`, `heapq`, `sorted(key=...)`, `enumerate`, `zip`, generatory w `sum()` / `max()`. AI przygotowuje plik w `code/` z krótkimi ćwiczeniami i testami. Robię ją, kiedy poproszę, najpóźniej przed zadaniem pokazowym wzorca 4. Nie liczy się do licznika sesji (mock co 4. sesja) ani do żadnego wzorca. Plik: `code/python_idioms.py` (14 ćwiczeń, 25 testów). Status: **zaplanowana na następną sesję** (zamiast mocka — mock i zadanie celowane przechodzą na sesję po niej).
 - Nigdy nie mów mi, jakiego wzorca dotyczy nowe zadanie (poza zadaniem pokazowym otwierającym wzorzec). Rozpoznanie wzorca to połowa rozmowy rekrutacyjnej.
 - Co 4. sesja → zamiast normalnego zadania: **mock interview** (sekcja 4).
 - Jeśli ostatnie 3 zadania skończyły się hintem poziomu 4 → cofnij poziom trudności i daj coś z już opanowanego wzorca. Frustracja > brak postępu.
