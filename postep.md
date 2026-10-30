@@ -154,7 +154,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
 | 1 | Tablice + two pointers | opanowany | 14 | 7 |
-| 2 | Hashmapa / zbiory | w trakcie | 4 | 3 |
+| 2 | Hashmapa / zbiory | w trakcie | 5 | 4 |
 | 3 | Sliding window | nieruszony | 0 | 0 |
 | 4 | Stack | nieruszony | 0 | 0 |
 | 5 | Binary search | nieruszony | 0 | 0 |
@@ -226,6 +226,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-10-29 | LC 242 Valid Anagram — powtórka | hashmapa / zbiory | brak | 5 min | OK (4/4, 7/7 ukryte, perf n=5·10^5: 0.046s) od pierwszego uruchomienia; wszystkie uwagi z 2026-10-28 poprawione: `.get(letter, 0) ± 1` bez `if/else`, `.values()`, szybkie wyjście przy różnych długościach, bez `0 == x` i zbędnego importu; styl: `cache` dla liczników liter (drugi raz dziś) | 1 | wypada z rotacji (szybka ścieżka, 2026-10-29) |
 | 2026-10-29 | LC 128 Longest Consecutive Sequence (celowane: warunek stopu → pętla nieskończona; przesuwanie bez rozróżnienia, czy element obejrzany) | hashmapa / zbiory | 3 | 50 min (limit 30) | OK (6/6, 7/7 ukryte, perf n=10^5: 0.009s) od pierwszego uruchomienia; najpierw pomysł z sortowaniem O(n log n) (sam), po hincie 1–2–3 wersja O(n): zbiór, start tylko od początków ciągów (`number - 1` nie w zbiorze), `while current + 1 in set` z poprawnie zmienianą zmienną; cele bez błędu, ale po hincie 3, którego zarys obejmował oba miejsca; uwagi: zbędna lista `lowest_numbers` (drugie przejście, dodatkowa pamięć), `if/continue/else` zamiast `if not in`, `temporary_lowest` dla bieżącej liczby, `temporary_sequence` dla długości; pytanie o API: sprawdzenie przynależności `in` zamiast „wyciągania” ze zbioru | 0 | 2026-10-30 |
 | 2026-10-30 | LC 350 Intersection of Two Arrays II — powtórka | hashmapa / zbiory | brak | 8 min | OK (5/5, 7/7 ukryte, perf n=2·10^5: 0.029s) od pierwszego uruchomienia; kod znak w znak jak 2026-10-28 — licznik w słowniku, O(n + m) / O(n); uwagi stylu z 2026-10-28 niewprowadzone (`nums` dla jednej liczby, `number_keeper`, `.get(x, 0) - 1` zamiast `-= 1`) | 1 | wypada z rotacji (szybka ścieżka, 2026-10-30) |
+| 2026-10-30 | LC 49 Group Anagrams | hashmapa / zbiory | brak | 18 min | OK (4/4, 7/7 ukryte, perf n=10^4: 0.026s) od pierwszego uruchomienia; słownik: klucz = posortowane litery sklejone `''.join(sorted(word))`, `setdefault(key, []).append(word)`; O(n · k log k) / O(n · k); dwa pytania o API w trakcie (idiom „lista jako wartość w słowniku”, `TypeError: unhashable type: 'list'` — `sorted()` zwraca listę); uwagi: druga pętla kopiująca grupy zamiast `list(d.values())`, `sorted_word` dla klucza, `values` dla jednej grupy, brak spacji po `=`; klucz z krotki 26 liczników (O(n · k)) omówiony w review | 0 | 2026-10-31 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -269,6 +270,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Obejście ograniczenia z treści zamiast zrozumienia jego celu (LC 415: zakaz `int(num1)` → ręczna zamiana całego napisu na int; formalnie zgodne, merytorycznie to samo i O(n²)) | 1 | 2026-10-21 | aktywny |
 | Stan pozostały po wyjściu z pętli nieobsłużony (LC 415: niezerowe `carry`, gdy obie liczby się skończyły → zgubiona najstarsza cyfra); sprawdzić, czy warunek pętli obejmuje cały stan, nie tylko indeksy | 1 | 2026-10-21 | aktywny |
 | Warunek `while` sprawdza zmienną, której ciało pętli nie zmienia (LC 202: `while cache.get(n, 0) == 0`, a w pętli aktualizowany `first_number`) → warunek stały, pętla nieskończona albo nie rusza; po napisaniu pętli sprawdzić, czy każda zmienna z warunku jest zmieniana w ciele | 1 | 2026-10-29 | aktywny |
+| Lista użyta jako klucz słownika (`d[sorted(word)]` — `sorted()` zwraca listę, nawet dla napisu) → `TypeError: unhashable type: 'list'`; kluczem musi być typ niemutowalny (`str`, `tuple`) | 1 | 2026-10-30 | aktywny |
 
 ---
 
