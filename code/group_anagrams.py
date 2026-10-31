@@ -7,15 +7,14 @@ from typing import List
 
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        grouped_words = {}
-        result = []
-        for word in strs:
-            sorted_word = ''.join(sorted(word))
-            grouped_words.setdefault(sorted_word, []).append(word)
-        for values in grouped_words.values():
-            result.append(values)
-        return result
-        
+        results = {}
+        for str in strs:
+            sorted_string = ''.join(sorted(str))
+            results.setdefault(sorted_string, []).append(str)
+        output_result = []
+        for values in results.values():
+            output_result.append(values)
+        return output_result
 
 
 # Kolejność grup i kolejność słów w grupie nie mają znaczenia —

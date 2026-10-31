@@ -23,8 +23,12 @@ def count_chars(text):
         prices.get("apple", 0)   # 3
         prices.get("pear", 0)    # 0 — brak klucza, brak KeyError
     """
-    # TODO
-    pass
+    counter = {}
+    for char in text:
+        counter[char] = counter.get(char, 0)  + 1
+    return counter
+
+
 
 
 # ---------------------------------------------------------- 2. dict.setdefault
@@ -37,8 +41,10 @@ def group_by_length(words):
         d.setdefault("a", []).append(1)   # d == {"a": [1]}
         d.setdefault("a", []).append(2)   # d == {"a": [1, 2]} — lista już była
     """
-    # TODO
-    pass
+    lenght_of_words = {}
+    for word in words:
+        lenght_of_words.setdefault(len(word), []).append(word)
+    return lenght_of_words
 
 
 # ---------------------------------------------- 3. defaultdict + enumerate
@@ -52,8 +58,10 @@ def positions(nums):
         for i, ch in enumerate("ab"):
             ...                  # (0, "a"), (1, "b")
     """
-    # TODO
-    pass
+    d = defaultdict(list)
+    for i, num in enumerate(nums):
+        d[num].append(i)
+    return dict(d)
 
 
 # ------------------------------------------------------ 4. Counter.most_common
@@ -66,9 +74,8 @@ def top_letters(text, n):
         Counter([3, 1, 3, 2, 3, 1])                  # Counter({3: 3, 1: 2, 2: 1})
         Counter([3, 1, 3, 2, 3, 1]).most_common(1)   # [(3, 3)]
     """
-    # TODO
-    pass
-
+    counter = Counter(text) 
+    return counter.most_common(n)
 
 # --------------------------------------------------- 5. Counter — odejmowanie
 def missing_letters(have, need):
@@ -80,8 +87,9 @@ def missing_letters(have, need):
         Counter("aab") - Counter("ab")    # Counter({"a": 1})
         Counter("ab") - Counter("aab")    # Counter() — ujemne znikają
     """
-    # TODO
-    pass
+    have_counter = Counter(have)
+    need_counter = Counter(need)
+    return dict(need_counter - have_counter)
 
 
 # ------------------------------------------------------- 6. deque(maxlen=...)
@@ -93,8 +101,10 @@ def last_k(stream, k):
         q = deque(maxlen=2)
         q.append(1); q.append(2); q.append(3)   # deque([2, 3])
     """
-    # TODO
-    pass
+    q = deque(maxlen=k)
+    for item in stream:
+        q.append(item)
+    return list(q)
 
 
 # ---------------------------------------------- 7. deque — kolejka FIFO
@@ -109,9 +119,15 @@ def process_queue(tasks):
         q.popleft()   # 1, O(1) — list.pop(0) to O(n)
         q.append(3)   # deque([2, 3])
     """
-    # TODO
-    pass
-
+    q = deque(tasks)
+    results = []
+    while len(q) > 0:
+        temp = q.popleft()
+        if temp[1] > 1:
+            q.append((temp[0], temp[1]-1))
+        else:
+            results.append(temp[0])
+    return results
 
 # --------------------------------------------- 8. heapq — kopiec minimum
 def pop_in_order(nums):
@@ -125,8 +141,12 @@ def pop_in_order(nums):
         heapq.heappop(h)     # 1, O(log n)
         heapq.heappush(h, 0) # O(log n)
     """
-    # TODO
-    pass
+    nums_copy = list(nums)
+    heapq.heapify(nums_copy)
+    results = []
+    while len(nums_copy) > 0:
+        results.append(heapq.heappop(nums_copy))
+    return results
 
 
 # --------------------------------------- 9. heapq — kopiec maksimum przez minus
@@ -140,8 +160,13 @@ def k_largest(nums, k):
         heapq.heappush(h, -7)
         -heapq.heappop(h)    # 7
     """
-    # TODO
-    pass
+    h = []
+    for num in nums:
+        heapq.heappush(h, -num)
+    results = []
+    for _ in range(k):
+        results.append(-heapq.heappop(h))
+    return results
 
 
 # ------------------------------------------------------ 10. sorted(key=...)
@@ -155,8 +180,7 @@ def sort_people(people):
         sorted(["bb", "a", "ccc"], key=len)              # ["a", "bb", "ccc"]
         sorted([(1, "b"), (1, "a")], key=lambda t: (t[0], t[1]))
     """
-    # TODO
-    pass
+    return sorted(people, key=lambda t: (-t[1], t[0]))
 
 
 # ---------------------------------------------------------------- 11. zip
@@ -168,8 +192,12 @@ def neighbour_diffs(nums):
         list(zip([1, 2, 3], "abc"))   # [(1, "a"), (2, "b"), (3, "c")]
         list(zip([1, 2], [9]))        # [(1, 9)] — kończy na krótszym
     """
-    # TODO
-    pass
+    neighbour_pairs = zip(nums, nums[1:])
+    results = []
+    for neighbour_1, neighbour_2 in neighbour_pairs:
+        results.append(neighbour_2 - neighbour_1)
+    return results
+
 
 
 def transpose(matrix):
@@ -179,8 +207,7 @@ def transpose(matrix):
 
         list(zip(*[[1, 2], [3, 4]]))   # [(1, 3), (2, 4)] — krotki, nie listy
     """
-    # TODO
-    pass
+    return [list(row) for row in zip(*matrix)]
 
 
 # ------------------------------------------- 12. generatory w sum() / max()
@@ -191,8 +218,7 @@ def count_long_words(words, min_len):
 
         sum(x > 2 for x in [1, 3, 5])   # 2
     """
-    # TODO
-    pass
+    return sum(len(x) >= min_len for x in words)
 
 
 def longest_word_length(words):
@@ -202,8 +228,7 @@ def longest_word_length(words):
 
         max((x * 2 for x in []), default=-1)   # -1, bez ValueError
     """
-    # TODO
-    pass
+    return max((len(x) for x in words), default=0)
 
 
 CASES = [
