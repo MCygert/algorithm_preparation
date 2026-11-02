@@ -158,7 +158,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 | --- | --- | --- | --- | --- |
 | 1 | Tablice + two pointers | opanowany | 14 | 7 |
 | 2 | Hashmapa / zbiory | opanowany | 5 | 4 |
-| 3 | Sliding window | w trakcie | 3 | 3 |
+| 3 | Sliding window | w trakcie | 4 | 4 |
 | 4 | Stack | nieruszony | 0 | 0 |
 | 5 | Binary search | nieruszony | 0 | 0 |
 | 6 | Linked list | nieruszony | 0 | 0 |
@@ -237,6 +237,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-10-31 | LC 49 Group Anagrams — powtórka | hashmapa / zbiory | brak | 5 min | OK (4/4, 7/7 ukryte, perf n=10^4: 0.019s) od pierwszego uruchomienia; kod jak 2026-10-30 — klucz `''.join(sorted(word))`, `setdefault(key, []).append(word)`; uwaga z 2026-10-30 niewprowadzona (druga pętla kopiująca grupy zamiast `list(d.values())`); po review próba `[d.values()]` → lista z jednym elementem `dict_values` — różnica `[x]` vs `list(x)` omówiona; styl: `str` zasłania builtin, `results` dla grup | 1 | wypada z rotacji (szybka ścieżka, 2026-10-31) |
 | 2026-11-02 | LC 643 Maximum Average Subarray I — powtórka | sliding window | brak | 8 min | OK (3/3, 7/7 ukryte, perf n=10^5, k=5·10^4: 0.006s) od pierwszego uruchomienia; suma okna i maksimum w osobnych zmiennych, jeden indeks z `nums[i - k]` jako wypadającym; O(n) / O(k) przez wycinek; styl: `sum([x for x in nums[:k]])` zamiast `sum(nums[:k])`, `previous_total` dla sumy bieżącego okna, `highest_total/k` bez spacji | 1 | wypada z rotacji (szybka ścieżka, 2026-11-02) |
 | 2026-11-02 | LC 1052 Grumpy Bookstore Owner (mock interview) | sliding window | brak | ~40 min (większość na rozmowę) | OK (4/4, 7/7 ukryte, perf n=2·10^5, minutes=10^5: 0.022s) od pierwszego uruchomienia; okno i porównanie „ze spokojem / bez” samodzielnie, O(n) / O(1); przykład najpierw źle zrozumiany (8 minut jako 8 klientów), wyjaśnione pytaniem; 1. wzór aktualizacji `customers[i] - customers[i - 3]` bez `grumpy` — brak zauważony samodzielnie przy sprawdzaniu na przykładzie, przed kodem; złożoność i trace na liczbach dopiero po wielokrotnym dopytaniu, w trace zły końcowy `result`, edge case'y tylko z niepoprawnego wejścia; styl: `actual_window`/`highest_window` dla zysku | 0 | 2026-11-03 |
+| 2026-11-02 | LC 2090 K Radius Subarray Averages (celowane: ujemny indeks) | sliding window | 1 | 35 min (limit 30) | OK po własnych poprawkach po testach ukrytych (4/4, 7/7 ukryte, perf n=2·10^5, k=5·10^4: 0.013s); cel NIEZALICZONY; 1. wersja: suma każdego okna od zera, O(n · k) → timeout, przesuwanie okna wymyślone samodzielnie; po hincie 1 (indeksy) wersja przesuwająca także już poprawne pierwsze okno: `nums[i-k-1]` przy `i = k` czyta `nums[-1]` — widoczne 4/4, ukryte 4/7; wersja końcowa: pierwsze okno osobno, pętla od `k + 1`, ochrona `len(nums) < k*2+1`; O(n) / O(n) na wynik; styl: `(2*k)+1` trzy razy zamiast `window_size`, `current_window` dla sumy, `sum` przed sprawdzeniem długości, brak spacji | 0 | 2026-11-03 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -258,7 +259,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Po trafieniu nie przesuwa wskaźników (albo liczy nowy indeks i nie przypisuje go z powrotem do `left`/`right`) → pętla nieskończona | 2 | 2026-10-06 | aktywny |
 | Zakłada złą kolejność po `sort()` (myśli malejąco, Python sortuje rosnąco) → odwrócone ruchy wskaźników | 1 | 2026-10-06 | aktywny |
 | Pomijanie duplikatów stałym skokiem (`+= 2`) zamiast pętli `while` po równych wartościach | 1 | 2026-10-06 | aktywny |
-| Ujemny indeks w Pythonie: `nums[i - 1]` przy `i = 0` czyta ostatni element zamiast „nic” (2026-10-13: czytanie `nums1[idx]` po wyczerpaniu tablicy, idx = -1 — cicho zły wynik, nie błąd; 2026-10-15: `s[read_s]` przy `read_s = -1`, gdy skończył się tylko jeden napis; 2026-10-21: `nums2[nums2_reader]` przy `nums2_reader = -1` — `IndexError` dla pustego `nums2`, cicho zły odczyt w pozostałych; 2026-10-30: LC 1456 `range(k - 1, ...)` → `s[end - k]` = `s[-1]` w 1. iteracji, wynik cicho zawyżony) | 6 | 2026-10-30 | aktywny |
+| Ujemny indeks w Pythonie: `nums[i - 1]` przy `i = 0` czyta ostatni element zamiast „nic” (2026-10-13: czytanie `nums1[idx]` po wyczerpaniu tablicy, idx = -1 — cicho zły wynik, nie błąd; 2026-10-15: `s[read_s]` przy `read_s = -1`, gdy skończył się tylko jeden napis; 2026-10-21: `nums2[nums2_reader]` przy `nums2_reader = -1` — `IndexError` dla pustego `nums2`, cicho zły odczyt w pozostałych; 2026-10-30: LC 1456 `range(k - 1, ...)` → `s[end - k]` = `s[-1]` w 1. iteracji, wynik cicho zawyżony; 2026-11-02: LC 2090 (celowane) `nums[i-k-1]` przy `i = k` → `nums[-1]`, bo pętla przesuwała już poprawne pierwsze okno; widoczne testy przeszły) | 7 | 2026-11-02 | aktywny |
 | Zanegowany warunek `while` (`not x < right`) — pisze warunek stopu zamiast warunku kontynuacji, pętla nie rusza → pętla nieskończona wyżej (2026-10-13: przy odwróceniu gałęzi zanegował jedną część warunku, ale zostawił `and` zamiast `or` — de Morgan; 2026-10-15: „pętla ma się skończyć, gdy oba się skończą” zapisane jako `while a >= 0 and b >= 0`) | 3 | 2026-10-15 | przepracowany (2026-10-21, LC 415) |
 | Literówka w porównaniu: element porównany sam ze sobą (`nums[t] == nums[t]`) — warunek zawsze prawdziwy | 1 | 2026-10-07 | aktywny |
 | `while left <= right` tam, gdzie wskaźniki muszą wskazywać różne elementy — ten sam element użyty dwa razy | 1 | 2026-10-07 | aktywny |
@@ -285,6 +286,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Zła liczba fragmentów przy szacowaniu złożoności (LC 643: okna długości k policzone jak rozłączne — `n / k` — zamiast `n − k + 1` nakładających się); przed szacowaniem wypisać starty na małym przykładzie | 1 | 2026-10-30 | aktywny |
 | Górna granica `range` o jeden za mała (`range(k, len(s) - 1)` przy `len(s)` jako końcu wyłącznym) — ostatni element / ostatnie okno pominięte; `range` już wyklucza koniec, `- 1` odejmuje drugi raz | 1 | 2026-10-30 | aktywny |
 | Aktualizacja okna liczy każdy element, zamiast tylko te spełniające warunek zadania (mock LC 1052: `customers[i] - customers[i - 3]` bez `grumpy`; złapane przed kodem, przy sprawdzaniu na przykładzie) | 1 | 2026-11-02 | aktywny |
+| Suma każdego okna liczona od zera (LC 2090: `sum(nums[i-k:i+k+1])` w pętli) → O(n · k), timeout; przed kodem policzyć koszt jednej iteracji | 1 | 2026-11-02 | aktywny |
 | Opis na mocku podawany na raty: podejście bez wzoru na wynik i kosztu przesunięcia, złożoność i trace na liczbach dopiero po dopytaniu, walkthrough bez wartości zmiennych, edge case'y tylko z niepoprawnego wejścia zamiast pytań o ograniczenia na początku (2026-11-02, mock LC 1052) | 1 | 2026-11-02 | komunikacja |
 
 ---
