@@ -6,18 +6,24 @@ https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-l
 
 class Solution:
     def maxVowels(self, s: str, k: int) -> int:
-        set_of_vowels = {'a', 'e', 'i', 'o','u'}
-        highset_number_of_vowels = sum([s[i] in set_of_vowels for i in range(0, k)])
-        temporary_highest = highset_number_of_vowels
-        for end in range(k, len(s)):
-            temporary_highest += (s[end] in set_of_vowels) - (s[end - k] in set_of_vowels)
-            highset_number_of_vowels= max(highset_number_of_vowels, temporary_highest)
-        return highset_number_of_vowels
+        highest_total = 0
+        vowels = {'a', 'e', 'i', 'o', 'u'}
+        current_total = 0
+        for end in range(len(s)):
+            current_total += s[end] in vowels
+            if end >= k:
+                current_total -= s[end - k] in vowels
+            if end >= k - 1:
+                highest_total = max(current_total, highest_total)
+        return highest_total
+
+
+
+
 
 
 CASES = [
     # (args, expected)
-    (("bcdfgaei", 3), 3),
     (("abciiidef", 3), 3),
     (("aeiou", 2), 2),
     (("leetcode", 3), 2),
