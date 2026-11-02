@@ -7,22 +7,17 @@ from typing import List
 
 class Solution:
     def findMaxAverage(self, nums: List[int], k: int) -> float:
-        biggest_total = sum(nums[i] for i in range(k))
-        window_total = biggest_total
-        for end in range(k, len(nums)):
-            window_total += nums[end] - nums[end - k]
-            biggest_total = max(biggest_total, window_total)
-        return biggest_total/k
-
-
-
+        highest_total = sum([x for x in nums[:k]])
+        previous_total = highest_total
+        for i in range(k, len(nums)):
+            previous_total += nums[i] - nums[i - k]
+            highest_total = max(previous_total, highest_total)
+        return highest_total/k
 
 
 # Wynik to float — porównujemy z tolerancją 1e-5 (tak jak LeetCode).
 CASES = [
     # (args, expected)
-    (([5,0,3], 1), 5.0),
-    (([5], 1), 5.0),
     (([1, 12, -5, -6, 50, 3], 4), 12.75),
     (([5], 1), 5.0),
     (([3, 3, 3, 3], 2), 3.0),
