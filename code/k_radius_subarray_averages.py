@@ -7,14 +7,15 @@ from typing import List
 
 class Solution:
     def getAverages(self, nums: List[int], k: int) -> List[int]:
+        window_size = 2 * k + 1
         results = [-1] * len(nums)
-        current_window = sum(nums[:k*2+1])
-        if len(nums) < (k*2+1):
-            return results
-        results[k] = current_window//((2*k)+1)
-        for i in range(k+1, len(nums) - k):
-            current_window += nums[i+k] - nums[i-k-1]
-            results[i] = current_window //((2*k)+ 1)
+        window_sum = 0
+        for end, value in enumerate(nums):
+            window_sum += value
+            if end >= window_size:
+                window_sum -= nums[end - window_size]
+            if end >= window_size - 1:
+                results[end - k] = window_sum // window_size
         return results
             
 
