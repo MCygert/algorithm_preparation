@@ -157,7 +157,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 
 | # | Wzorzec | Status | Rozwiązanych | Bez hinta 3–4 |
 | --- | --- | --- | --- | --- |
-| 1 | Tablice + two pointers | opanowany | 14 | 7 |
+| 1 | Tablice + two pointers | opanowany | 15 | 8 |
 | 2 | Hashmapa / zbiory | opanowany | 5 | 4 |
 | 3 | Sliding window | w trakcie | 5 | 5 |
 | 4 | Stack | nieruszony | 0 | 0 |
@@ -241,6 +241,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-11-02 | LC 2090 K Radius Subarray Averages (celowane: ujemny indeks) | sliding window | 1 | 35 min (limit 30) | OK po własnych poprawkach po testach ukrytych (4/4, 7/7 ukryte, perf n=2·10^5, k=5·10^4: 0.013s); cel NIEZALICZONY; 1. wersja: suma każdego okna od zera, O(n · k) → timeout, przesuwanie okna wymyślone samodzielnie; po hincie 1 (indeksy) wersja przesuwająca także już poprawne pierwsze okno: `nums[i-k-1]` przy `i = k` czyta `nums[-1]` — widoczne 4/4, ukryte 4/7; wersja końcowa: pierwsze okno osobno, pętla od `k + 1`, ochrona `len(nums) < k*2+1`; O(n) / O(n) na wynik; styl: `(2*k)+1` trzy razy zamiast `window_size`, `current_window` dla sumy, `sum` przed sprawdzeniem długości, brak spacji | 0 | 2026-11-03 |
 | 2026-11-02 | LC 1456 Maximum Number of Vowels in a Substring of Given Length — powtórka | sliding window | brak | 14 min | OK (6/6, 7/7 ukryte, perf len(s)=10^5, k=5·10^4: 0.011s) od pierwszego uruchomienia; inna wersja niż 2026-10-30: jedna pętla z `end >= k` i `end >= k - 1` (szkielet pokazany w review LC 2090 tego samego dnia, więc to przeniesienie, a nie samodzielny dowód na ujemny indeks); O(n) / O(1); błędy z 2026-10-30 nie wróciły; drobiazg: `range(len(s))` zamiast `enumerate(s)` | 1 | wypada z rotacji (szybka ścieżka, 2026-11-02) |
 | 2026-11-02 | LC 1423 Maximum Points You Can Obtain from Cards (celowane: ujemny indeks) | sliding window | 2 | 30 min | OK po poprawkach (5/5, 7/7 ukryte, perf n=2·10^5, k=10^5: 0.013s); pomysł z przesuwaniem okna przez koniec tablicy samodzielnie; cel NIEZALICZONY; 1. wersja: `while r > r-k` zawsze prawdziwe → `IndexError`; liczba przesunięć oszacowana jako `2*k-1` zamiast `k`; `l -= 1` przed odczytem → zła karta wypada, a przy `i = k` odczyt `cardPoints[-1]` (`got=14`, expected=12); problem z `-1` zauważony samodzielnie, poprawka po pytaniu o wartości `l`; hint formalnie 1, ale podane: pętla nigdy się nie kończy, liczba ruchów, kolumna „co powinno wypaść” — zapisane jako 2; O(k) / O(k) przez listę w `sum`; styl: `sum([...])` zamiast `sum(cardPoints[:k])`, zbędne `l` zamiast `k - i`, `current_window`/`highest_window` dla sum | 0 | 2026-11-03 |
+| 2026-11-03 | LC 345 Reverse Vowels of a String — nowe zadanie (powtórka nr 2 dla LC 415) | tablice + two pointers | 2 | — | OK po hincie 2 (5/5, 7/7 ukryte, perf n=3·10^5: 0.017s); dwa wskaźniki z końców, po jednym kroku na iterację, bez wewnętrznych `while`, więc każdy odczyt chroniony przez `left < right`; O(n) / O(n) przez listę znaków; przed hintem: brak przecinka `'o' 'u'` w zbiorze samogłosek, warunek czytał dwa razy `right`, a `left` wcale; styl: `s_list`, spacja na końcu linii | 2 | 2026-12-03 (powtórka nr 3 dla LC 415) |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
@@ -264,7 +265,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Pomijanie duplikatów stałym skokiem (`+= 2`) zamiast pętli `while` po równych wartościach | 1 | 2026-10-06 | aktywny |
 | Ujemny indeks w Pythonie: `nums[i - 1]` przy `i = 0` czyta ostatni element zamiast „nic” (2026-10-13: czytanie `nums1[idx]` po wyczerpaniu tablicy, idx = -1 — cicho zły wynik, nie błąd; 2026-10-15: `s[read_s]` przy `read_s = -1`, gdy skończył się tylko jeden napis; 2026-10-21: `nums2[nums2_reader]` przy `nums2_reader = -1` — `IndexError` dla pustego `nums2`, cicho zły odczyt w pozostałych; 2026-10-30: LC 1456 `range(k - 1, ...)` → `s[end - k]` = `s[-1]` w 1. iteracji, wynik cicho zawyżony; 2026-11-02: LC 2090 (celowane) `nums[i-k-1]` przy `i = k` → `nums[-1]`, bo pętla przesuwała już poprawne pierwsze okno; widoczne testy przeszły; 2026-11-02: LC 1423 (celowane) `l -= 1` przed odczytem → `cardPoints[-1]` zamiast `cardPoints[0]` przy `i = k`) | 8 | 2026-11-02 | aktywny |
 | Zanegowany warunek `while` (`not x < right`) — pisze warunek stopu zamiast warunku kontynuacji, pętla nie rusza → pętla nieskończona wyżej (2026-10-13: przy odwróceniu gałęzi zanegował jedną część warunku, ale zostawił `and` zamiast `or` — de Morgan; 2026-10-15: „pętla ma się skończyć, gdy oba się skończą” zapisane jako `while a >= 0 and b >= 0`) | 3 | 2026-10-15 | przepracowany (2026-10-21, LC 415) |
-| Literówka w porównaniu: element porównany sam ze sobą (`nums[t] == nums[t]`) — warunek zawsze prawdziwy | 1 | 2026-10-07 | aktywny |
+| Literówka w porównaniu: element porównany sam ze sobą (`nums[t] == nums[t]`) — warunek zawsze prawdziwy (2026-11-03: LC 345 `s_list[right] in vowels and s_list[right]` — dwa razy `right`, `left` niesprawdzony) | 2 | 2026-11-03 | aktywny |
 | `while left <= right` tam, gdzie wskaźniki muszą wskazywać różne elementy — ten sam element użyty dwa razy | 1 | 2026-10-07 | aktywny |
 | `continue` na końcu ciała pętli zamiast na początku — pominięcie niczego nie pomija (2026-10-16: `else: continue` jako ostatnia instrukcja pętli) | 2 | 2026-10-16 | aktywny |
 | Wewnętrzny wskaźnik startuje od `i` zamiast `i + 1` — ten sam element użyty dwa razy w trójce | 2 | 2026-10-08 | aktywny |
@@ -291,6 +292,7 @@ Zapisuję konkretne, powtarzalne błędy — nie „nie umiem DP", tylko „myl�
 | Aktualizacja okna liczy każdy element, zamiast tylko te spełniające warunek zadania (mock LC 1052: `customers[i] - customers[i - 3]` bez `grumpy`; złapane przed kodem, przy sprawdzaniu na przykładzie) | 1 | 2026-11-02 | aktywny |
 | Suma każdego okna liczona od zera (LC 2090: `sum(nums[i-k:i+k+1])` w pętli) → O(n · k), timeout; przed kodem policzyć koszt jednej iteracji | 1 | 2026-11-02 | aktywny |
 | Opis na mocku podawany na raty: podejście bez wzoru na wynik i kosztu przesunięcia, złożoność i trace na liczbach dopiero po dopytaniu, walkthrough bez wartości zmiennych, edge case'y tylko z niepoprawnego wejścia zamiast pytań o ograniczenia na początku (2026-11-02, mock LC 1052) | 1 | 2026-11-02 | komunikacja |
+| Brak przecinka w literale kolekcji (LC 345: `'o' 'u'` Python skleja w `'ou'`, bez błędu) → `o` i `u` nie są w zbiorze, cicho zły wynik; dla znaków krótszy i bezpieczniejszy `set("aeiouAEIOU")` | 1 | 2026-11-03 | aktywny |
 
 ---
 
