@@ -7,17 +7,18 @@ from typing import List
 
 class Solution:
     def getAverages(self, nums: List[int], k: int) -> List[int]:
-        window_size = 2 * k + 1
-        results = [-1] * len(nums)
+        new_array = [-1] * len(nums)
+        window_size = 2*k + 1
         window_sum = 0
-        for end, value in enumerate(nums):
-            window_sum += value
-            if end >= window_size:
-                window_sum -= nums[end - window_size]
-            if end >= window_size - 1:
-                results[end - k] = window_sum // window_size
-        return results
-            
+        for i, num in enumerate(nums):
+            window_sum += num
+            if i >= window_size:
+                window_sum -= nums[i-window_size]
+            if i >= window_size - 1:
+                new_array[i-k] = window_sum // window_size
+        return new_array
+
+
 
 
 
