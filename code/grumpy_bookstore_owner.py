@@ -7,24 +7,21 @@ from typing import List
 
 class Solution:
     def maxSatisfied(self, customers: List[int], grumpy: List[int], minutes: int) -> int:
-        highest_window = 0
+        max_window = 0
         for i in range(minutes):
             if grumpy[i] == 1:
-                highest_window += customers[i]
-        actual_window = highest_window
+                max_window += customers[i]
+        active_window = max_window
         for i in range(minutes, len(customers)):
-            leaving_value = customers[i - minutes] if grumpy[i - minutes] == 1 else 0
-            coming_value = customers[i] if grumpy[i] == 1 else 0
-            actual_window += coming_value - leaving_value
-            highest_window = max(actual_window, highest_window)
-
-        result = 0
-        for i in range(len(customers)):
-            if grumpy[i] == 0:
-                result += customers[i]
-        return result + highest_window
-
-
+            going_out = customers[i-minutes] if grumpy[i-minutes] == 1  else 0
+            going_in = customers[i] if grumpy[i] == 1 else 0
+            active_window += going_in - going_out
+            max_window = max(active_window, max_window)
+        total_sum = 0
+        for num, grump in zip(customers, grumpy):
+            if grump == 0:
+                total_sum+=num
+        return total_sum+max_window
 
 
 CASES = [
