@@ -7,14 +7,15 @@ from typing import List
 
 class Solution:
     def maxScore(self, cardPoints: List[int], k: int) -> int:
-        l = k - 1 
-        current_window = sum([cardPoints[i] for i in range(l+1)])
-        highest_window = current_window
-        for i in range(1, k+1):
-            current_window += cardPoints[-i] - cardPoints[l]
-            highest_window = max(highest_window, current_window)
-            l -= 1
-        return highest_window   
+        window = k 
+        maximum_value = sum([cardPoints[i] for i in range(window)])
+        actual = maximum_value 
+        for i in range(1, window + 1):
+            actual += cardPoints[-i] - cardPoints[window - i]
+            maximum_value = max(actual, maximum_value)
+        return maximum_value
+
+        
 
 
 CASES = [
