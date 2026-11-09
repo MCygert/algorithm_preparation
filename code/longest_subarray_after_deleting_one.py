@@ -7,8 +7,16 @@ from typing import List
 
 class Solution:
     def longestSubarray(self, nums: List[int]) -> int:
-        # TODO
-        pass
+        left = 0
+        last_zero = -1
+        longest_subarray = 0
+        for i, num in enumerate(nums):
+            if num == 0:
+                left = last_zero + 1
+                last_zero = i
+            longest_subarray = max(longest_subarray, (i - left ) )
+        return longest_subarray
+
 
 
 CASES = [
