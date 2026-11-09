@@ -7,21 +7,17 @@ from typing import List
 
 class Solution:
     def minSubArrayLen(self, target: int, nums: List[int]) -> int:
+        lowest = len(nums) + 1
         left = 0
-        total_sum = 0
-        window_length = len(nums) + 1
+        actual_value = 0
         for i, num in enumerate(nums):
-            total_sum += num
-            while total_sum >= target:
-                window_length = min(window_length, i - left + 1)
-                total_sum -= nums[left]
+            actual_value += num
+            while actual_value >= target:
+                lowest = min(lowest, i-left+1)
+                actual_value -= nums[left]
                 left += 1
-        return window_length if window_length != len(nums) + 1 else 0
-
-
-
-                
-
+        return lowest if lowest != len(nums) + 1 else 0
+            
 
 
 CASES = [
