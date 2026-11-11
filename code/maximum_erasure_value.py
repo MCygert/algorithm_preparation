@@ -7,19 +7,21 @@ from typing import List
 
 class Solution:
     def maximumUniqueSubarray(self, nums: List[int]) -> int:
-        left = 0 
-        max_value = 0
-        already_seen = {}
-        current = 0
+        best = 0
+        left = 0
+        seen = {}
+        actual = 0
         for i, num in enumerate(nums):
-            current += num
-            if num in already_seen and left <= already_seen[num]:
-                new_left = already_seen[num] + 1 
-                current -= sum(nums[i] for i in range(left, new_left))
-                left = new_left
-            already_seen[num] = i
-            max_value = max(current, max_value)
-        return max_value
+            if num in seen and seen[num] >= left:
+                for j in range(left, seen[num]+1):
+                    actual -= nums[j]
+                left = seen[num] + 1
+            seen[num] = i
+            actual += num
+            best = max(best, actual)
+        return best
+            
+
 
 
 

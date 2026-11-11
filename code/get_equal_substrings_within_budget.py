@@ -8,15 +8,16 @@ class Solution:
     def equalSubstring(self, s: str, t: str, maxCost: int) -> int:
         left = 0
         best = 0
-        actual_cost = 0
+        actual = 0
         for i, letter in enumerate(s):
-            actual_cost += abs(ord(letter) - ord(t[i]))
-            while actual_cost > maxCost:
-                  actual_cost -= abs(ord(s[left]) - ord(t[left]))
-                  left += 1
-            best=max((i-left)+1, best)
-
+            actual += abs(ord(letter) - ord(t[i]))
+            while actual > maxCost and left < len(s):
+                actual -= abs(ord(s[left]) - ord(t[left]))
+                left += 1
+            best = max(best, i-left+1)
         return best
+
+
 
 
 CASES = [
