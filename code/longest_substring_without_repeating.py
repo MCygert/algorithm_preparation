@@ -6,21 +6,21 @@ https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
+        seen_characters = {}
         left = 0
-        total = 0
-        used_characters = {}
-        for end, letter in enumerate(s):
-            if letter in used_characters and used_characters[letter] >= left:
-                left = used_characters[letter] + 1
-            used_characters[letter] = end
-            total = max(total, (end- left + 1))
-        return total
-
+        longest = 0
+        for i, letter in enumerate(s):
+            if letter in seen_characters and seen_characters[letter] >= left:
+                left = seen_characters[letter] + 1
+            seen_characters[letter] = i
+            longest = max(longest, i - left + 1)
+        return longest
 
 
 
 CASES = [
     # (args, expected)
+    (("abba",), 2),
     (("abcabcbb",), 3),
     (("bbbbb",), 1),
     (("pwwkew",), 3),
