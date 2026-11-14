@@ -7,21 +7,24 @@ from typing import List
 
 class Solution:
     def totalFruit(self, fruits: List[int]) -> int:
+        seen = {}
         left = 0
-        last_trees = {}
-        best = 0
+        longest = 0
         for i, num in enumerate(fruits):
-            last_trees[num] = i
-            if len(last_trees) > 2:
-                lowest_number = min(last_trees, key=last_trees.get)
-                left = last_trees[lowest_number] + 1
-                del last_trees[lowest_number]
-            best = max((i-left+1), best)
-        return best
+            seen[num] = i
+            if len(seen) > 2:
+                lowest_index = min(seen, key=seen.get)
+                left = seen[lowest_index] + 1
+                del seen[lowest_index]
+            longest = max(i - left + 1, longest)
+        return longest
+            
+
 
 
 CASES = [
     # (args, expected)
+    (([1, 2, 1, 2, 3],), 4),
     (([1, 2, 1],), 3),
     (([0, 1, 2, 2],), 3),
     (([1, 2, 3, 2, 2],), 4),
