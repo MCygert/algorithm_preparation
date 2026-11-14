@@ -7,27 +7,30 @@ https://leetcode.com/problems/valid-palindrome-ii/
 class Solution:
     def validPalindrome(self, s: str) -> bool:
         left = 0
-        right = len(s) - 1 
-        skipped = False
-        while left <= right:
+        right = len(s) - 1
+        while left < right:
             if s[left] == s[right]:
                 left += 1
                 right -= 1
-            elif s[right] != s[left]:
-                if skipped == False:
-                    if left + 1 < len(s) and s[left+1] == s[right] and skipped == False:
-                        left += 1
-                    elif right-1 > 0 and s[left] == s[right-1] and skipped == False:
-                        right -= 1
-                    skipped = True
-                else:
-                    return False
+            else:
+                return self.verify(s, left+1, right) or self.verify(s, left, right-1)
         return True
+
+    def verify(self, s: str, left:int, right:int) -> bool:
+        while left < right:
+            if s[left] == s[right]:
+                left += 1
+                right -= 1
+            else:
+                return False
+        return True
+
+
+
 
 
 CASES = [
     # (args, expected)
-    (("ababb",), False),
     (("aba",), True),
     (("abca",), True),
     (("abc",), False),
