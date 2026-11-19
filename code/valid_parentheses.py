@@ -4,18 +4,23 @@ https://leetcode.com/problems/valid-parentheses/
 """
 
 
+from collections import deque
+
+
 class Solution:
     def isValid(self, s: str) -> bool:
-        pairs = {")": "(", "]": "[", "}": "{"}
-        stack = []
+        queue = deque()
+        corresponding = {'}': '{', ']':'[', ')':'('}
         for char in s:
-            if char in pairs:
-                if not stack or stack.pop() != pairs[char]:
+            if char in corresponding and len(queue) > 0:
+                if queue.pop() != corresponding[char]:
                     return False
             else:
-                stack.append(char)
-        return not stack
-                
+                queue.append(char)
+        return len(queue) == 0
+
+            
+
 
 CASES = [
     # (args, expected)
