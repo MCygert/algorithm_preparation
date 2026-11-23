@@ -8,20 +8,22 @@ from typing import List
 class Solution:
     def evalRPN(self, tokens: List[str]) -> int:
         ops = {
-            '+': lambda a, b: a + b,
-            '-': lambda a, b: a - b,
-            '*': lambda a, b: a * b,
-            '/': lambda a, b: int(a / b),
+            "+": lambda x, y: x + y,
+            "-": lambda x, y: x - y,
+            "/": lambda x, y: int(x / y),
+            "*": lambda x, y: x * y
         }
         stack = []
-        for t in tokens:
-            if t in ops:
-                second_number = stack.pop()
+        for token in tokens:
+            if stack and token in ops:
                 first_number = stack.pop()
-                stack.append(ops[t](first_number, second_number))
+                second_number = stack.pop()
+                output = ops[token](second_number, first_number)
+                stack.append(int(output))
             else:
-                stack.append(int(t))
-        return stack[0]
+                stack.append(int(token))
+        return stack.pop()
+            
 
 
 CASES = [
