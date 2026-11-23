@@ -4,18 +4,15 @@ https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/
 """
 
 
-from collections import deque
-
-
 class Solution:
     def removeDuplicates(self, s: str) -> str:
-        queue = deque()
+        stack = []
         for letter in s:
-            if len(queue) > 0 and queue[-1] == letter:
-                queue.pop()
+            if stack and stack[-1] == letter:
+                stack.pop()
             else:
-                queue.append(letter)
-        return "".join(queue)
+                stack.append(letter)
+        return "".join(stack)
 
 
 CASES = [
