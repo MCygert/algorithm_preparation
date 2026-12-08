@@ -12,10 +12,13 @@ class MinStack:
 
     def push(self, val: int) -> None:
         self.stack.append(val)
-        if not self.min_stack or val <= self.min_stack[-1]:
+        if self.min_stack and val < self.min_stack[-1]:
             self.min_stack.append(val)
         else:
-            self.min_stack.append(self.min_stack[-1])
+            if self.min_stack:
+                self.min_stack.append(self.min_stack[-1])
+            else:
+                self.min_stack.append(val)
 
     def pop(self) -> None:
         self.stack.pop()
@@ -60,12 +63,16 @@ def execute(ops, args):
     return out
 
 
+import traceback
+
+
 def run():
     failed = 0
     for i, (ops, args, expected) in enumerate(CASES, 1):
         try:
             got = execute(ops, args)
         except Exception as e:
+            traceback.print_exc()
             print(f"test_{i}: ERROR  {type(e).__name__}: {e}")
             failed += 1
             continue

@@ -82,7 +82,7 @@ Razem z zadaniem zwróć jeden plik `.py` gotowy do odpalenia lokalnie przez `py
 - **Testy widoczne = tylko przykłady z treści zadania + 2–3 mechaniczne przypadki brzegowe** (pusty input, jeden element, wszystkie elementy równe). Nic, co ujawnia trik.
 - Nazwy testów neutralne: `test_1`, `test_2`. Nigdy `test_handles_overlapping_intervals`.
 - Bez zewnętrznych zależności — czysty Python, gołe `assert`, własna pętla po przypadkach. Nie pytest.
-- Runner ma przejść **wszystkie** przypadki i wypisać podsumowanie, a nie wywalić się na pierwszym błędzie.
+- Runner ma przejść **wszystkie** przypadki i wypisać podsumowanie, a nie wywalić się na pierwszym błędzie. Przy wyjątku wypisuje pełny traceback (`traceback.print_exc()`), żeby było widać linię błędu (decyzja 2026-12-07).
 - Dopisz `# --- HIDDEN ---` na końcu jako pusty placeholder.
 
 **Testy ukryte** — przygotuj je, ale **pokaż dopiero gdy napiszę „skończone"**. To 4–6 przypadków celujących w to, co faktycznie wywala naiwne rozwiązania, plus jeden test wydajnościowy na dużym losowym wejściu (odpowiednik TLE na LeetCode). Wcześniej ich nie ujawniaj nawet w skrócie.
@@ -112,12 +112,16 @@ CASES = [
 ]
 
 
+import traceback
+
+
 def run():
     s, failed = Solution(), 0
     for i, (args, expected) in enumerate(CASES, 1):
         try:
             got = s.maxProfit(*args)
         except Exception as e:
+            traceback.print_exc()
             print(f"test_{i}: ERROR  {type(e).__name__}: {e}")
             failed += 1
             continue
@@ -280,6 +284,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-11-25 | LC 153 Find Minimum in Rotated Sorted Array (celowane: wskaźnik przesuwany zawsze / nigdy; źle zrozumiana treść) | binary search | 1 | 50 min (limit 30) | OK (5/5, 7/7 ukryte, perf 5·10^5 × 1000 wywołań: 0.001s); obserwacja „`nums[mid] > nums[right]` → nie jestem w dolnej części” samodzielnie, po hincie 1 (gdzie leży minimum i czy `mid` może nim być — w każdej gałęzi osobno) odpowiedzi w połowie trafne („`mid` może być minimum” w obu gałęziach); 1. wersja 5/7: `right = mid - 1` → `[3, 1, 2]` → 3, perf zły wynik w 400 wywołaniach; poprawione samodzielnie na `right = mid` po teście ukrytym i trace; `while left < right` spójne z `right = mid`, porównanie z `nums[right]` (bez przypadku specjalnego dla tablicy nieobróconej), `return nums[left]`; O(log n) od pierwszej wersji (cel „źle zrozumiana treść” bez błędu); literówka `len(right)` w 1. linii; pytanie „dlaczego `<`, a nie `<=` jak w LC 704” bez odpowiedzi; styl: `>  `, spacja na końcu linii, puste linie przed `CASES` | 0 | 2026-11-26 |
 | 2026-11-27 | LC 2958 Length of Longest Subarray With at Most K Frequency — nowe zadanie (powtórka nr 2 dla LC 3) | sliding window | 2 | 20 min (limit 15) | OK (4/4, 6/6 ukryte, perf n=10^5: 0.018s); 1. wersja przeniesiona z LC 3: słownik `wartość → (licznik, ostatni indeks)` liczony od początku tablicy i skok `left` za ostatnie wystąpienie → `[1,2,1,2,1,2,1,2], k=1` → 3; po hincie 2 (licznik tylko dla bieżącego okna, przy k > 1 wypada najstarsze wystąpienie) plan samodzielnie: `while` z `left += 1` i zmniejszaniem licznika `nums[left]`; `> k` po doliczeniu `num` od razu poprawnie; `defaultdict(int)`, `max` przy każdym kroku, O(n) / O(liczba różnych wartości); argument „tylko licznik `num` mógł przekroczyć k” omówiony w review; styl: `seen` dla liczników; nie liczy się do licznika wzorca (powtórka) | 2 | 2026-12-27 (nowe zadanie — powtórka nr 3 dla LC 3) |
 | 2026-11-27 | LC 33 Search in Rotated Sorted Array (mock interview) | binary search | 3 | 70 min | OK (4/4, 10/10 ukryte, perf 5·10^5, 2·10^4 zapytań: 0.054s) po trzech wersjach; pytanie doprecyzowujące o kierunek obrotu; O(n) odrzucone przez wymaganie O(log n), dwa posortowane fragmenty i porównanie z `nums[right]` od razu, O(log n) / O(1) przed kodem; plan zmieniony z dwóch wyszukiwań (granica, potem fragment) na jedno; reguły na raty: pseudokod `5 > 2 / if 2 < target` z wartościami zamiast warunków, `right = mid + 1`, górny fragment z `target < nums[mid]` dopiero po podpowiedzi (symetria z dolnym fragmentem) i pytaniu o `[3,4,5,6]` — „I don't know” dwa razy; granica `target <= nums[right]` podana przeze mnie; 1. wersja 5/10: reguły zastosowane raz przed pętlą, potem zwykłe wyszukiwanie binarne na połowie, która nadal bywa obrócona — trace `[4,5,6,7,8,1,2,3]`, 8 zrobiony przeze mnie (≈ hint 3), plus `while left < right` bez sprawdzenia ostatniego kandydata; 2. wersja 4/10: reguły w pętli, ale `left = mid` / `right = mid` przy `<` → przedział się nie zmniejsza (TIMEOUT) i `[1]` → -1; 3. wersja samodzielnie po dwóch pytaniach (czy pętla rusza przy jednym elemencie; czy `mid` po sprawdzeniu musi zostać): `<=`, `mid ± 1` po obu stronach; styl: `left<right`, `left<=right` bez spacji, spacja na końcu linii | 0 | 2026-11-28 |
+| 2026-12-07 | LC 155 Min Stack — powtórka | stack | brak | 10 min | OK (3/3, 6/6 ukryte, perf 2·10^5 operacji: 0.033s); drugi stos z minimum na każdym poziomie, `pop` zdejmuje oba, wszystkie operacje O(1), pamięć O(n); 1. wersja: `self.min_stack[-1]` przy pustym stosie → `IndexError`, literówka `min_stackl`, `top` i `getMin` zdejmujące elementy — poprawione samodzielnie po dodaniu tracebacku do runnera (wcześniej runner pokazywał tylko typ błędu, bez linii); `<` zamiast `<=` poprawne przy kopiowaniu wierzchu; uwaga: `push` sprawdza `self.min_stack` dwa razy (zagnieżdżony `if` w `else`) — prościej `min(val, self.min_stack[-1]) if self.min_stack else val` | 1 | wypada z rotacji (szybka ścieżka, 2026-12-07) |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
