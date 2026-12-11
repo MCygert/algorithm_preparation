@@ -167,7 +167,7 @@ Statusy: `nieruszony` / `w trakcie` / `opanowany`
 | 3 | Sliding window | opanowany | 10 | 7 |
 | 4 | Stack | opanowany | 5 | 4 |
 | 5 | Binary search | opanowany | 6 | 4 |
-| 6 | Linked list | w trakcie | 0 | 0 |
+| 6 | Linked list | w trakcie | 1 | 0 |
 | 7 | Drzewa binarne — DFS | nieruszony | 0 | 0 |
 | 8 | Drzewa binarne — BFS | nieruszony | 0 | 0 |
 | 9 | Grafy — BFS/DFS | nieruszony | 0 | 0 |
@@ -290,6 +290,7 @@ Powtórka nr 2 i 3 to inne zadanie z tego samego wzorca; szybka ścieżka i limi
 | 2026-12-10 | LC 875 Koko Eating Bananas (celowane: wskaźnik przesuwany zawsze / nigdy) | binary search | 2 | 25 min | OK (5/5, 7/7 ukryte, perf 10^4 kupek × 10 zapytań: 0.153s); „wygląda na DP” → hint 1 (pytania: jak sprawdzić daną prędkość, zakres prędkości, co z `k + 1`, gdy `k` działa); sprawdzenie prędkości z zaokrągleniem w górę samodzielnie, dolna granica `min(piles)` poprawiona na 1 przykładem `[3,6,7,11], h=27`; monotoniczność i wyszukiwanie binarne samodzielnie; `mid` może być odpowiedzią → najpierw zapis do zmiennej, potem samodzielnie `right = mid`, `left = mid + 1` za prędkość za małą, pętla kończy się przy `left == right`; 1. wersja: `mid` liczone raz przed pętlą (pętla nieskończona) i `mid = (right - left) // 2` bez `+ left`; hint 2 (miejsce i wzór `mid`) → oba poprawione samodzielnie; O(n log max) / O(1); uwagi: `while left < right` zamiast `!=`, wydzielić `hours_needed(speed)`, `(b + k - 1) // k` | 0 | 2026-12-11 |
 | 2026-12-11 | LC 2461 Maximum Sum of Distinct Subarrays With Length K — nowe zadanie (powtórka nr 2 dla LC 1695) | sliding window | 4 | 30 min (z recallem; limit 15) | NIEUDANA — hint 2 (okno stałej długości k, słownik wartość → licznik i bieżąca suma), hint 3 (zarys: dodaj prawy, usuń `nums[i - k]` przy `i >= k` z `del` przy zerze, sprawdzaj przy `i >= k - 1` i `len(counts) == k`), hint 4 na zaczętym kodzie: `max = 0` zasłania wbudowane `max()`, `indicies.setdefault(num, )` — nieistniejąca zmienna i `setdefault` bez wartości; pytanie, gdzie jest sprawdzenie różnych elementów (`len(counts) == k`); recall OK (5/5, 6/6 ukryte, perf n=10^5, k=5·10^4: 0.019s); uwagi: `x = x - 1` → `-=`, `actual_subarray` trzyma sumę → `window_sum` | 2 | 2026-12-12 (nowe zadanie — powtórka nr 2 dla LC 1695) |
 | 2026-12-11 | Teoria: lista jednokierunkowa (`code/linked_list_theory.py`, 3 ćwiczenia mechaniczne) | linked list | — | ~15 min | OK (10/10); `build_list` i `to_list` od razu; `insert_at`: 1. wersja wstawiała o pozycję za daleko (`index` kroków zamiast `index - 1`) i padała na końcu listy i pustej liście; po wyjaśnieniu dopisany przypadek `index == 0` (nowa głowa) | — | — |
+| 2026-12-11 | LC 206 Reverse Linked List (zadanie pokazowe) | linked list | 3 | — (nie podany) | OK (4/4, 6/6 ukryte, perf 5000 węzłów × 400: 0.067s) od pierwszego uruchomienia; samodzielnie: „każdy węzeł ma wskazywać na poprzedni” i zapamiętanie `node.next` w `tmp`; hint 2 (trzy zmienne: poprzedni / bieżący / następny), hint 3 (kolejność czterech przypisań, `previous = None` na starcie, zwracany `previous`); wersja końcowa: iteracyjnie, O(n) / O(1), zbędne `first_node` usunięte | 0 | 2026-12-12 |
 
 *Przykład wypełnienia:*
 `2026-09-11 | Two Sum | hashmapa | 1 | 18 min | OK | 0 | 2026-09-12`
